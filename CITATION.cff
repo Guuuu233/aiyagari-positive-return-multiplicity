@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Positive Net Returns and Steady-State Multiplicity in the Aiyagari Model: A Computer-Assisted Counterexample"
+type: software
+version: 1.0.0
+date-released: 2026-12-12
+authors:
+  - name: "Dawei Liu"
+    affiliation: "Shanxi Normal University"
+repository-code: "https://github.com/Guuuu233/aiyagari-positive-return-multiplicity"
+license: MIT
+keywords:
+  - Bewley models
+  - Aiyagari model
+  - multiplicity of stationary equilibria
+  - computer-assisted proof
+abstract: >-
+  Counterexample to the conjecture of Walsh (2026) that negative net returns on saving are necessary
+  for multiple steady states in the Aiyagari (1994) model: for one explicit parameter vector the
+  economy has at least three steady states, all with a strictly positive net return. Computer-assisted
+  proof with 36 certificates checked by a stand-alone exact-arithmetic verifier. Produced with
+  substantial participation of AI systems (see AI_DISCLOSURE.md); not peer reviewed.
+preferred-citation:
+  type: article
+  title: "Positive Net Returns and Steady-State Multiplicity in the Aiyagari Model: A Computer-Assisted Counterexample"
+  authors:
+    - name: "Dawei Liu"
+  year: 2026
+  url: "[alphaXiv link, to be added after publication]"

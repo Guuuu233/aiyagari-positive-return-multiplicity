@@ -1,0 +1,13 @@
+{"mutation": "upper_witness_small", "rejected": true, "reason": "upper node test fails: state 0, k=162305"}
+{"mutation": "lower_witness_large", "rejected": true, "reason": "lower node test fails: state 1, k=162304"}
+{"mutation": "claimed_sign_flipped", "rejected": true, "reason": "verified_sign=-1 claimed=1"}
+{"mutation": "chain_steps_1", "rejected": true, "reason": "verified_sign=0 claimed=-1"}
+{"mutation": "chi_dip", "rejected": true, "reason": "chi0: not nondecreasing"}
+{"mutation": "bitflip_no_rehash", "rejected": true, "reason": "array clo0 does not match its recorded SHA256"}
+{"mutation": "kappa_too_large", "rejected": true, "reason": "kappa too large: (1-kappa)^8 Ra^7 < beta"}
+{"mutation": "clo_raised", "rejected": true, "reason": "lower cell test fails: state 1, k=293375"}
+ALL_MUTATIONS_REJECTED
+
+real	2m46.500s
+user	2m42.805s
+sys	0m1.259s

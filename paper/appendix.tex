@@ -1,0 +1,366 @@
+Throughout, \(u'(c)=c^{-\gamma}\), \(E=\{e_1,e_2\}\) with \(0<e_1<e_2\), and the cash domain in state \(i\) is \(X_i=[e_i,\infty)\): \(a\ge0\) implies \(x=Ra+e_i\ge e_i\). Fix \(R>0\) with \(\beta R<1\).
+
+\section{The Coleman operator}\label{app:A}
+
+Let \(\mathcal C\) be the set of \(c=(c(\cdot,1),c(\cdot,2))\) such that:
+
+\begin{itemize}
+\tightlist
+\item
+  each \(c(\cdot,i):X_i\to\mathbb R\) is continuous and nondecreasing;
+\item
+  \(0<c(x,i)\le x\);
+\item
+  \(\sup_{i,x\in X_i}|u'(c(x,i))-u'(x)|<\infty\).
+\end{itemize}
+
+On \(\mathcal C\) define the metric \(\rho(c,d)=\sup_{i,x\in X_i}|u'(c(x,i))-u'(d(x,i))|\).
+
+For \(c\in\mathcal C\), a state \(i\) and \(x\in X_i\), let
+\[H(v)=\beta R\sum_j P_{ij}\,u'\big(c(R(x-v)+e_j,j)\big),\qquad v\in(0,x].\]
+Every argument satisfies \(R(x-v)+e_j\ge e_j\), so it lies in \(X_j\). This is the domain point: next period's cash is always in the next state's domain.
+
+\textbf{A.1 (well defined).} \(H\) is finite, continuous and nondecreasing on \((0,x]\). Let \(\varphi(v)=u'(v)-\max\{H(v),u'(x)\}\). Then \(\varphi\) is continuous and strictly decreasing, \(\varphi(v)\to+\infty\) as \(v\downarrow0\), and \(\varphi(x)\le0\). So \(\varphi\) has a unique root, which we call \((Kc)(x,i)\).
+
+\textbf{Lemma A.2 (\(K:\mathcal C\to\mathcal C\)).}
+
+\begin{enumerate}
+\def\labelenumi{(\roman{enumi})}
+\item
+  \(0<Kc\le x\).
+\item
+  \(0\le u'(Kc(x,i))-u'(x)\le B_c\), where \(B_c=\beta R\max_i\sum_jP_{ij}u'(c(e_j,j))\). Note that \(c(e_j,j)\) is evaluated at the left end of the domain \(X_j\).
+\item
+  \(Kc(\cdot,i)\) is nondecreasing.
+\item
+  \(x-Kc(x,i)\) is nondecreasing. Hence \(Kc(\cdot,i)\) is 1-Lipschitz, and in particular continuous.
+\end{enumerate}
+
+\emph{Proof.} (i) holds by construction. (ii): \(H(v)\le B_c\) because each argument is \(\ge e_j\) and \(c\) is nondecreasing.
+
+(iii): Let \(x<x'\) in \(X_i\), \(v=Kc(x)\), \(v'=Kc(x')\), and suppose \(v'<v\). Then \(x'-v'>x-v\), so \(H_{x'}(v')\le H_x(v)\). Since also \(u'(x')<u'(x)\),
+\[u'(v')=\max\{H_{x'}(v'),u'(x')\}\le\max\{H_x(v),u'(x)\}=u'(v),\]
+so \(v'\ge v\), a contradiction.
+
+(iv): Suppose \(x'-v'<x-v\) with \(x<x'\). If \(v=x\), then \(x'-v'<0\), which is impossible. Otherwise \(u'(v)=H_x(v)>u'(x)\). Since \(v'>v\) and \(x'-v'<x-v\),
+\[H_{x'}(v')\ge H_x(v)=u'(v)>u'(v')\ge H_{x'}(v'),\]
+a contradiction. \(\square\)
+
+\textbf{A.2$'$ (extension of the root equation to all \(x>0\); used only for certificate envelopes).} Fix \(c\in\mathcal C\) and a state \(i\). For every \(x>0\), not only \(x\in X_i\), define \(H_x(v)\) and \(\varphi\) by the same formulas, for \(v\in(0,x]\), and call the root \((\tilde K c)(x,i)\). Next period's cash is \(R(x-v)+e_j\ge e_j\) whatever \(x\) is, so the extended equation evaluates \(c\) only inside its domain \(X_j\). The proofs of A.1 and of A.2(i)--(iv) use only this fact, the monotonicity of \(c\) and of \(u'\), and \(x>0\); they never use \(x\ge e_i\). Hence they hold verbatim on \((0,\infty)\): \(\tilde Kc(\cdot,i)\) is well defined, \(0<\tilde Kc\le x\), and both \(\tilde Kc(\cdot,i)\) and \(x-\tilde Kc(x,i)\) are nondecreasing on \((0,\infty)\). On \(X_i\), \(\tilde Kc=Kc\).
+
+\emph{Truncation regime.} For a truncated candidate \(c\in\mathcal C_X\) (A.7(b)), the extension is needed only on \((0,X]\). There next period's cash satisfies \(e_j\le R(x-v)+e_j\le RX+1\le X\) for every \(R\le R_b\), because the certificate checks \(X(1-R_b)\ge1\). So the extended equation again evaluates \(c\) only inside its domain \([e_j,X]\), and the statements above hold on \((0,X]\). This does not change any proof.
+
+The extension is used in exactly one place: in Appendix C the first grid node \(x_{k_0}\) of state \(i\) satisfies \(x_{k_0}\le e_i<x_{k_0+1}\), and when \(x_{k_0}<e_i\) the node test at \(x_{k_0}\) bounds \(\tilde Kc(x_{k_0},i)\), from which the cell envelope of Lemma C.2 bounds \(Kc\) on \([e_i,x_{k_0+1}]\). The extended operator is evaluated only at the fixed candidates \(c_{hi}\), \(c_{lo}\); it is never iterated, it does not enlarge the household's state space, and it does not change the domain \(X_i\) or the definition of the optimal policy \(c^*_R\).
+
+\textbf{A.3 (monotone).} If \(c\le d\) then \(H_c\ge H_d\), so \(\varphi_c\le\varphi_d\) and \(Kc\le Kd\).
+
+\textbf{A.4 (contraction).} \(\rho(Kc,Kd)\le\beta R\,\rho(c,d)\).
+
+\emph{Proof.} Let \(\varepsilon=\rho(c,d)\), \(v=Kc(x)\), \(w=Kd(x)\), and suppose \(u'(v)>u'(w)+\beta R\varepsilon\). Then \(u'(v)>u'(x)\), so \(v<x\), \(u'(v)=H_c(v)\), and \(v<w\). Hence, using that \(c\) is nondecreasing and \(x-v>x-w\),
+\[u'(c(R(x-v)+e_j))\le u'(c(R(x-w)+e_j))\le u'(d(R(x-w)+e_j))+\varepsilon,\]
+so \(u'(v)\le H_d(w)+\beta R\varepsilon\le u'(w)+\beta R\varepsilon\), a contradiction. The other side follows by symmetry. \(\square\)
+
+\textbf{A.5 (complete).} If \((c_n)\) is \(\rho\)-Cauchy, then \(u'(c_n)-u'(x)\) converges uniformly to a bounded \(f\ge0\). The limit \(c=(u'(x)+f)^{-1/\gamma}\) is in \(\mathcal C\) and \(\rho(c_n,c)\to0\). By Banach's theorem, \(K\) has a unique fixed point \(c^*_R\in\mathcal C\), and \(K^nc\to c^*_R\) in \(\rho\), hence pointwise, for every \(c\in\mathcal C\).
+
+\textbf{Proposition A.6 (the fixed point is the unique optimal policy).} Fix \((x_0,i_0)\). Let \((c^*_t,a^*_{t+1})\) be the plan generated by \(c^*=c^*_R\), and let \((c_t,a_{t+1})\) be any feasible adapted plan from the same initial state. Then \(E\sum_t\beta^tu(c_t)\le E\sum_t\beta^tu(c^*_t)\). The optimal plan is a.s. unique, so the optimal policy is \(c^*_R\).
+
+\emph{Proof.}
+
+\emph{Bounds on the optimal plan.} Since \(x^*_t\in X_{i_t}\) and \(c^*\) is nondecreasing, \(c^*_t\ge\underline c:=\min_i c^*(e_i,i)>0\). (The minimum is over each state's own left endpoint; \(e_1\notin X_2\).) Hence \(u'(c^*_t)\le\bar B:=\underline c^{-\gamma}\) and \(u(c^*_t)\ge u(\underline c)\). Since \(u\le0\), the value of \(c^*\) is finite. Any feasible plan has a value in \([-\infty,0]\), and if it is \(-\infty\) there is nothing to prove.
+
+\emph{Euler conditions.} The fixed point satisfies \(u'(c^*_t)\ge\beta R\,E_tu'(c^*_{t+1})\), with equality when \(a^*_{t+1}>0\). (If \(c^*_t<x^*_t\), then \(u'(c^*_t)=H(c^*_t)=\beta R\,E_tu'(c^*_{t+1})\).)
+
+\emph{Binding budgets.} It suffices to compare \(c^*\) with feasible plans whose budget constraint binds every period, \(c_t=Ra_t+e_{i_t}-a_{t+1}\). Any feasible plan with slack in some period is weakly improved by consuming the slack in that period, since \(u\) is strictly increasing; the improved plan is still feasible, adapted, and has the same asset path. So the identity below holds for every plan we need to consider.
+
+\emph{Summation.} By concavity, \(u(c_t)-u(c^*_t)\le u'(c^*_t)(c_t-c^*_t)\), and \(c_t-c^*_t=R(a_t-a^*_t)-(a_{t+1}-a^*_{t+1})\). All terms are integrable, because \(|u'(c^*_t)|\le\bar B\) and \(0\le c_t,c^*_t\le x^{\max}_t\), where
+\[x^{\max}_t:=R^tx_0+e_2\textstyle\sum_{k<t}R^k\]
+is a deterministic bound. Summing over \(t\le T\), taking expectations and rearranging,
+\[E\sum_{t\le T}\beta^t[u(c_t)-u(c^*_t)]\le\sum_{t<T}\beta^tE\big[(a_{t+1}-a^*_{t+1})(\beta R\,E_tu'(c^*_{t+1})-u'(c^*_t))\big]-\beta^TE\big[u'(c^*_T)(a_{T+1}-a^*_{T+1})\big].\]
+Each middle term is \(\le0\): the bracket is \(0\) when \(a^*_{t+1}>0\), and when \(a^*_{t+1}=0\) the first factor is \(\ge0\) and the bracket is \(\le0\). The last term is \(\le\beta^T\bar B\,x^{\max}_T\). This tends to \(0\) because \(\beta R<1\) and \(\beta<1\): \(\beta^Tx^{\max}_T\le(\beta R)^T(x_0+e_2T)\) when \(R\ge1\), and \(\beta^Tx^{\max}_T\le\beta^T(x_0+e_2T)\) when \(R<1\).
+
+\emph{Conclusion.} Letting \(T\to\infty\), using monotone convergence for the nonpositive utilities, proves optimality. If two optimal plans differed on a set of positive probability, their average would be feasible and, by strict concavity, strictly better. So the optimal plan is a.s. unique. Its time-0 consumption is deterministic, so the optimal policy at every \((x,i)\) equals \(c^*_R(x,i)\). \(\square\)
+
+\textbf{Lemma A.7 (sandwich and truncation).}
+
+\begin{enumerate}
+\def\labelenumi{(\alph{enumi})}
+\item
+  If \(c_{hi}\in\mathcal C\) and \(Kc_{hi}\le c_{hi}\), then \(K^nc_{hi}\) is nonincreasing (by A.3) and converges to \(c^*_R\), so \(c^*_R\le c_{hi}\). Symmetrically for \(c_{lo}\).
+\item
+  Suppose \(R<1\) and \(X\ge1/(1-R)\). For \(x\le X\), \(Kc(x)\) uses \(c\) only at points \(\le RX+e_2\le X\), since \(e_2=1\). So the operator restricted to \(\mathcal C_X\) (domains \([e_i,X]\)) is well defined and A.1--A.5 hold verbatim for it. Then \(c^*_R|_{\le X}\) is its unique fixed point, and (a) holds on \([e_i,X]\).
+\end{enumerate}
+
+\textbf{Lemma A.8 (linear sub-solution).} Let \(\kappa\in(0,1)\) with \(((1-\kappa)R)^\gamma\ge\beta R\). Then \(c_\kappa(x,i)=\kappa x\) lies in \(\mathcal C\) and satisfies \(Kc_\kappa\ge c_\kappa\), so \(c^*_R\ge\kappa x\).
+
+\emph{Proof.} \(c_\kappa\in\mathcal C\), since \(u'(\kappa x)-u'(x)\le(\kappa^{-\gamma}-1)e_1^{-\gamma}\). At \(v=\kappa x\),
+\[H(v)\le\beta R\,(\kappa R(1-\kappa)x)^{-\gamma}\le(\kappa x)^{-\gamma}=u'(v),\]
+and \(u'(v)\ge u'(x)\). So \(\varphi(\kappa x)\ge0\) and \(Kc_\kappa(x)\ge\kappa x\). Then apply A.7(a). \(\square\)
+
+The condition in A.8 holds with \(\kappa(R)=1-(\beta R)^{1/\gamma}/R\), which is positive iff \(R>\beta^{1/(\gamma-1)}=0.3^{1/7}\approx0.842\). For a fixed \(\kappa\) the condition \(R^{\gamma-1}(1-\kappa)^\gamma\ge\beta\) is increasing in \(R\). So a \(\kappa\) that works at \(R_a\) works for every \(R\ge R_a\).
+
+\textbf{A.9 (the domain).} Walsh's maintained assumption \(0<r<1/\beta-1+\delta\) is exactly \(R\in(1-\delta,1/\beta)\), the domain used here, and it implies \(\beta R<1\), which A.4 and A.6 use. The exclusion of \(\beta R\ge1\) is part of Walsh's definition of the domain, so no theorem is needed for it.
+
+\section{Invariant distributions}\label{app:B}
+
+Let \(g^*_R(a,i)=Ra+e_i-c^*_R(Ra+e_i,i)\) be the optimal savings policy. It is nondecreasing and continuous in \(a\) by A.2(iv). Let
+\[Q_R((a,i),\cdot)=\sum_jP_{ij}\,\delta_{(g^*_R(a,i),j)}\]
+be the transition kernel on \([0,\infty)\times E\).
+
+\textbf{Lemma B.1 (support).} Let \(\bar a(R)\) be defined as follows:
+
+\begin{itemize}
+\tightlist
+\item
+  if \(R<1\): \(\bar a=1/(1-R)\);
+\item
+  if \(\kappa\in(0,1)\) satisfies the condition of A.8 at \(R\) (for example \(\kappa=\kappa(R)\) when \(R>\beta^{1/(\gamma-1)}\)) and \(\theta=(1-\kappa)R<1\): \(\bar a=(1-\kappa)/(1-\theta)\). For \(\kappa=\kappa(R)\), \(\theta=(\beta R)^{1/\gamma}<1\).
+\end{itemize}
+
+(For \(R\) in the overlap either bound may be used.) Then \(S=[0,\bar a]\times E\) is absorbing, and every invariant probability of \(Q_R\) is concentrated on \(S\).
+
+\emph{Proof.}
+
+\emph{Truncation case (\(R<1\)).} \(a'\le Ra+1\). Let \(h(a)=(a-\bar a)^+\). Then \(h(a')\le R\,h(a)\), because if \(a\le\bar a\) then \(a'\le R\bar a+1=\bar a\).
+
+\emph{\(\kappa\) case.} \(a'=x-c^*(x)\le(1-\kappa)x\le(1-\kappa)(Ra+1)\), so \(h(a')\le\theta h(a)\) by the same algebra.
+
+\emph{Both cases.} \(S\) is absorbing. Let \(\mu\) be invariant with \(\mu(h>0)>0\). Write \(q\) for the contraction factor (\(R\) or \(\theta\), both \(<1\)). Choose \(M\) with \(\mu(0<h<M)>0\); such an \(M\) exists because \(h<\infty\). Then
+\[\int\min(h,M)\,d\mu=\int\min(h(a'),M)\,d\mu\le\int\min(qh,M)\,d\mu<\int\min(h,M)\,d\mu,\]
+a contradiction. \(\square\)
+
+\textbf{Lemma B.2 (ordering across income states).} Suppose \(P_{22}\ge P_{12}\). Then \(c^*_R(x,2)\ge c^*_R(x,1)\) for all \(x\ge e_2\).
+
+\emph{Proof.} Let \(\mathcal C'=\{c\in\mathcal C:c(x,2)\ge c(x,1)\ \forall x\ge e_2\}\). For \(c\in\mathcal C'\) and \(x\ge e_2\), put \(y=R(x-v)\) and \(f_j=u'(c(y+e_j,j))\). Then \(c(y+e_2,2)\ge c(y+e_2,1)\ge c(y+e_1,1)\), so \(f_2\le f_1\). Hence
+\[H_2(v)-H_1(v)=\beta R(P_{22}-P_{12})(f_2-f_1)\le0,\]
+so \(\varphi_2\ge\varphi_1\) and \(Kc(x,2)\ge Kc(x,1)\). Thus \(K\mathcal C'\subset\mathcal C'\). The set \(\mathcal C'\) is closed under pointwise limits and contains \(c(x,i)=x\), so \(c^*_R=\lim K^n(x)\in\mathcal C'\). \(\square\)
+
+\textbf{Proposition B.3 (uniqueness of the invariant probability).} Suppose \(\beta R<1\), \(P_{11}>0\), \(P_{21}>0\) and \(P_{22}\ge P_{12}\), and suppose \(\bar a(R)\) is defined as in B.1. Then \(Q_R\) has exactly one invariant probability. In particular this holds at our parameters for every \(R\in(1-\delta,1/\beta)\): \((0.1,1)\) is covered by the truncation case and \((0.842,10/3)\) by the \(\kappa\) case.
+
+\emph{Proof.} Write \(c=c^*_R\) and \(g=g^*_R\).
+
+\emph{Step 1: \(g(a,1)\le a\), with strict inequality if \(a>0\).} Suppose \(a'=g(a,1)>0\) and \(a'\ge a\). Since \(a'>0\), the Euler equation holds with equality:
+\[u'(c(x,1))=\beta R\big[P_{11}u'(c(Ra'+e_1,1))+P_{12}u'(c(Ra'+e_2,2))\big].\]
+Here \(Ra'+e_1\ge x\), so \(c(Ra'+e_1,1)\ge c(x,1)\). Also \(c(Ra'+e_2,2)\ge c(Ra'+e_2,1)\ge c(x,1)\), by B.2 and monotonicity. So the right side is \(\le\beta R\,u'(c(x,1))<u'(c(x,1))\), a contradiction. Hence either \(g(a,1)=0\) or \(g(a,1)<a\). In particular \(g(0,1)=0\) and \(c(e_1,1)=e_1\).
+
+\emph{Step 2: borrowing constraint binds near zero.} In state 1 the constraint binds (\(c(x,1)=x\)) iff \(u'(x)\ge m:=\beta R\sum_jP_{1j}u'(c(e_j,j))\). By Step 1, B.2 and monotonicity, \(c(e_2,2)\ge c(e_2,1)\ge c(e_1,1)=e_1\), so \(m\le\beta R\,u'(e_1)<u'(e_1)\). Thus \(g(a,1)=0\) for \(a\in[0,a_b]\), where \(a_b=(m^{-1/\gamma}-e_1)/R>0\).
+
+\emph{Step 3: uniform descent.} If \(a_b\ge\bar a\), then \(g(a,1)=0\) for every \(a\in[0,\bar a]\): the whole support is in the region where the borrowing constraint binds in state 1, and we set \(N=1\). Otherwise \(a\mapsto g(a,1)-a\) is continuous and negative on the nonempty compact set \([a_b,\bar a]\) (Step 1, since \(a_b>0\)), so it is \(\le-\eta\) there for some \(\eta>0\); let \(N=\lceil\bar a/\eta\rceil+1\). In both cases, a household in state 1 with \(a\in[0,\bar a]\) that stays in state 1 reaches \(a=0\) within \(N\) steps. Let \(n=N+1\). From any \((a,i)\in S\), the path that moves to income state 1 and stays there has probability at least \(\varepsilon:=\min(P_{11},P_{21})\,P_{11}^{\,n-1}>0\). Along it, assets reach \(0\) within \(n\) steps and stay at \(0\), since \(g(0,1)=0\). Hence
+\[Q_R^n(s,\cdot)\ge\varepsilon\,\delta_{(0,1)}\quad\text{for all } s\in S.\]
+
+\emph{Step 4: Doeblin argument.} Write \(Q^n_R(s,\cdot)=\varepsilon\delta_{(0,1)}+(1-\varepsilon)\tilde Q(s,\cdot)\) on \(S\), with \(\tilde Q\) a Markov kernel. If \(\mu,\nu\) are invariant, both are concentrated on \(S\) by B.1, and \((\mu-\nu)(S)=0\). So
+\[\mu-\nu=(\mu-\nu)Q^n_R=(1-\varepsilon)(\mu-\nu)\tilde Q,\]
+and \(\|\mu-\nu\|_{TV}\le(1-\varepsilon)\|\mu-\nu\|_{TV}\). Hence \(\mu=\nu\).
+
+\emph{Existence.} For this fixed \(R\), \(S\) is compact and absorbing (B.1), and \(Q_R\) is Feller on \(S\) because \(g^*_R(\cdot,i)\) is continuous (A.2(iv)). By Krylov--Bogolyubov (Stokey--Lucas--Prescott 1989, Thm 12.10) \(Q_R\) has an invariant probability on \(S\). This uses no result from Appendix D. \(\square\)
+
+\textbf{Remark.} B.3 shows that Walsh's definition, which uses the unique stationary distribution, coincides with the generalized definition of Section 2 at every \(R\) in the domain. It is self-contained; Açıkgöz (2018, Prop. 5) is not needed. If a reader prefers not to rely on B.3, Theorem 1 still holds for generalized steady states. Every certificate bound is proved for every invariant probability, and Appendix D uses the correspondence version of the intermediate value theorem.
+
+\section{Sign certificates}\label{app:C}
+
+Fix an interval \([R_a,R_b]\) inside the domain; a point certificate has \(R_a=R_b\).
+
+\textbf{Lemma C.1 (node tests uniform in \(R\)).} Write \(H_R(v;c)=\beta R\sum_jP_{ij}u'(c(R(x-v)+e_j,j))\). Since \(c\) is nondecreasing and \(x-v\ge0\), for every \(R\in[R_a,R_b]\)
+\[\beta R_a\sum_jP_{ij}u'(c(R_b(x-v)+e_j,j))\le H_R(v;c)\le\beta R_b\sum_jP_{ij}u'(c(R_a(x-v)+e_j,j)).\]
+Because \(u'\) is decreasing and \(H\) is nondecreasing in \(v\):
+
+\begin{itemize}
+\tightlist
+\item
+  \(K_Rc(x)\le U\) if \(U\ge x\), or if \(U^{-\gamma}\le\beta R_a\sum_jP_{ij}u'(c(R_b(x-U)+e_j,j))\);
+\item
+  \(K_Rc(x)\ge L\) if \(L\le x\) and \(L^{-\gamma}\ge\beta R_b\sum_jP_{ij}u'(c(R_a(x-L)+e_j,j))\).
+\end{itemize}
+
+These are the verifier's tests (N).
+
+\textbf{Lemma C.2 (cells).} On a cell \([x_k,x_{k+1}]\), Lemma A.2(iii),(iv) give
+\[K_Rc_{hi}(x)\le\min\{U_{k+1},U_k+(x-x_k)\},\qquad K_Rc_{lo}(x)\ge\max\{L_k,L_{k+1}-(x_{k+1}-x)\}.\]
+The candidate is linear on the cell, and each envelope is the min or max of two linear functions. So comparing at the two ends and at the single breakpoint suffices (test C). On the first cell, \([x_{k_0},x_{k_0+1}]\) with \(x_{k_0}\le e_i\), the same argument is applied to the extended operator \(\tilde K_R\) of A.2$'$, which is monotone and has \(x-\tilde K_Rc\) nondecreasing on all of \((0,\infty)\) for candidates of the full-space (\(\kappa\)) type, and on \((0,X]\) for truncated candidates (A.2$'$, truncation regime); the conclusion is used only for \(x\in[e_i,x_{k_0+1}]\), where \(\tilde K_R=K_R\). The node tests of C.1 at \(x_{k_0}\) are likewise tests for \(\tilde K_R\); their proof is unchanged because next period's cash \(R(x-v)+e_j\ge e_j\) stays in \(X_j\).
+
+\textbf{Lemma C.3 (tails and candidates in \(\mathcal C\)).}
+
+\emph{\(\kappa\) regime.} Above the last node \(X\), \(c_{hi}(x)=c_{hi}(X)+(x-X)\), and A.2(iv) gives \(K_Rc_{hi}(x)\le K_Rc_{hi}(X)+(x-X)\le U_{n-1}+(x-X)\le c_{hi}(x)\) once \(U_{n-1}\le c_{hi}(X)\). For the lower candidate, \(c_{lo}(x)=\max(c_{lo}(X),\kappa x)\). For \(x\ge X\): \(K_Rc_{lo}(x)\ge K_Rc_{lo}(X)\ge L_{n-1}\ge c_{lo}(X)\) by A.2(iii), once \(L_{n-1}\ge c_{lo}(X)\); and \(K_Rc_{lo}(x)\ge K_R(\kappa x)\ge\kappa x\) by A.3 and A.8, because \(c_{lo}\ge\kappa x\) (checked at every node from \(k_0\) on; both sides are linear between nodes). So \(K_Rc_{lo}\ge c_{lo}\) on the tail. Both candidates are in \(\mathcal C\):
+
+\begin{itemize}
+\tightlist
+\item
+  they are continuous and nondecreasing by test (S);
+\item
+  \(0<c\le x\) holds by (S) at the nodes and by linear interpolation in between;
+\item
+  the distance is bounded: each candidate is strictly positive and nondecreasing, so for \(x\in X_i\), \(0\le u'(c(x,i))-u'(x)\le u'(c(e_i,i))<\infty\) (using \(c\le x\)). No comparison between \(c_{hi}\) and \(c_{lo}\) is needed.
+\end{itemize}
+
+\emph{Truncation regime.} By A.7(b), only \([e_i,X]\) is used, and the verifier refuses to evaluate any candidate beyond \(X\). Membership in \(\mathcal C_X\) follows as in the \(\kappa\) regime.
+
+Hence, by A.7, \(c_{lo}\le c^*_R\le c_{hi}\) for all \(R\in[R_a,R_b]\).
+
+\textbf{Lemma C.4 (coupling bounds).} Let \(\mu\) be any invariant probability at \(R\in[R_a,R_b]\). Define
+\[h(a,i)=R_ba+e_i-c_{lo}(R_aa+e_i,i),\qquad \ell(a,i)=\max\{R_aa+e_i-c_{hi}(R_ba+e_i,i),\,0\}.\]
+Then \(\ell\le g^*_R\le h\).
+
+\emph{Proof of the bounds.} \(x-c^*(x)\) is nondecreasing and \(c^*\ge c_{lo}\), so
+\[g^*_R(a,i)\le(R_ba+e_i)-c^*(R_ba+e_i)\le(R_ba+e_i)-c^*(R_aa+e_i)\le h(a,i).\]
+The lower bound is symmetric.
+
+\emph{A support bound uniform in \(R\in[R_a,R_b]\).} Let \(\bar a^\ast=1/(1-R_b)\) in the truncation regime, and \(\bar a^\ast=(1-\kappa)/(1-\theta)\) with \(\theta=(1-\kappa)R_b<1\) in the \(\kappa\) regime, where \(\kappa\) is the certificate's \(\kappa\), checked to satisfy \((1-\kappa)^\gamma R_a^{\gamma-1}\ge\beta\). For every \(R\in[R_a,R_b]\): in the truncation regime \(1/(1-R)\le\bar a^\ast\); in the \(\kappa\) regime the condition of A.8 holds at \(R\) (it is increasing in \(R\)), so \(g^*_R(a,i)\le(1-\kappa)(Ra+1)\), and \((1-\kappa)(R\bar a^\ast+1)\le(1-\kappa)(R_b\bar a^\ast+1)=\bar a^\ast\) with contraction factor \((1-\kappa)R\le\theta<1\). The argument of B.1 then shows that \([0,\bar a^\ast]\times E\) carries every invariant probability, for every \(R\in[R_a,R_b]\). This \(\bar a^\ast\) is the quantity the verifier computes as \texttt{abar}.
+
+\emph{The chains.} On the grid \(a=k\,h_a\), \(k=0,\dots,N_a-1\), with \((N_a-1)h_a\ge\bar a^\ast\), define the index maps \(i_h(k)=\lceil h(kh_a)/h_a\rceil\) and \(i_\ell(k)=\lfloor\ell(kh_a)/h_a\rfloor\). The upper chain starts at the top of the grid, the lower chain at \(0\), and both draw income from \(\pi\) and then follow \(P\). Couple both with \((a^*_0,e_0)\sim\mu\) on the same income path. Induction gives \(a^\ell_t\le a^*_t\le a^h_t\): for example \(a^*_{t+1}=g^*(a^*_t)\le g^*(a^h_t)\le h(a^h_t)\le a^h_{t+1}\), using monotonicity of \(g^*\). Stationarity gives \(Ea^*_t=\int a\,d\mu\). So \(E a^\ell_t\le\int a\,d\mu\le Ea^h_t\) for every \(t\).
+
+\emph{The computed masses.} The verifier propagates integer masses with unit \(2^{-56}\), rounding up for the upper chain and down for the lower chain. Propagation is linear with nonnegative coefficients and \(a\ge0\). So the computed upper mean is \(\ge Ea^h_t\) and the computed lower mean is \(\le Ea^\ell_t\).
+
+\emph{No integer overflow.} The total mass starts at \(2^{56}\). In one step, rounding up adds less than one unit per target grid point, per source income state and per target income state, so less than \(4N_a\) units; rounding down never adds mass. After \(t\) steps every entry, every partial sum and every product \(99q+99\) is therefore below \(100(2^{56}+4N_at)\). Before propagating, the verifier checks \(2^{56}+4N_at<\lfloor2^{63}/100\rfloor\) in exact integer arithmetic, so no int64 operation can overflow. Over the 36 certificates, \(\max N_a=72{,}303\) and the largest step count is \(1{,}350\), giving \(2^{56}+4N_at\le72{,}057{,}594{,}428{,}364{,}136<\lfloor2^{63}/100\rfloor=92{,}233{,}720{,}368{,}547{,}758\). \(\square\)
+
+\textbf{Lemma C.5 (sign).} \(D\) is decreasing. If the computed upper mean is \(<D(R_b)\), then \(\int a\,d\mu<D(R)\) for all \(R\in[R_a,R_b]\) and all invariant \(\mu\). If the computed lower mean is \(>D(R_a)\), the reverse strict inequality holds.
+
+\textbf{Lemma C.6 (analytic region).} For \(R<1\) and invariant \(\mu\), B.1 gives a finite mean, and \(a'\le Ra+e\) gives \(\int a\,d\mu\le R\int a\,d\mu+L\). So \(\int a\,d\mu\le L/(1-R)\). Moreover \(L/(1-R)<D(R)\) iff \(R<\alpha+(1-\alpha)(1-\delta)=0.7156\). The verifier checks exactly that \(0.703125<0.7156\), so that the analytic region overlaps the first certificate.
+
+\section{Existence}\label{app:D}
+
+Let \(\underline\kappa=\kappa(R_0)>0\). For \(R\in[R_0,R_3]\), A.8 gives \(c^*_R\ge\underline\kappa x\). Let \(M=\max_{R\in[R_0,R_3]}\bar a(R)\); this is a continuous function on a compact set, and is not assumed monotone. Then \(S_M=[0,M]\times E\) is absorbing for every \(Q_R\) and carries all invariant probabilities.
+
+\textbf{Lemma D.1 (joint continuity).} \((a,R)\mapsto g^*_R(a,i)\) is continuous on \([0,M]\times[R_0,R_3]\).
+
+\emph{Proof.}
+
+\emph{Contraction on a closed subset.} \(K_R\) maps the \(\rho\)-closed set \(\mathcal C_{\underline\kappa}=\{c\in\mathcal C:c\ge\underline\kappa x\}\) into itself, and it is a contraction there with modulus \(\le\beta R_3<1\). So
+\[\rho(c^*_R,c^*_{R'})\le\rho(K_Rc^*_R,K_{R'}c^*_R)/(1-\beta R_3).\]
+
+\emph{Continuity in \(R\) for fixed \(c\in\mathcal C_{\underline\kappa}\).} For \(x\ge\hat X\), both values are \(\ge\underline\kappa x\), so their \(u'\)-distance is \(\le(\underline\kappa\hat X)^{-\gamma}\), which can be made small by taking \(\hat X\) large. On \([e_i,\hat X]\), \(K_{R'}c(x)\) is the unique root of an equation that is jointly continuous and strictly monotone in \(v\), so it is jointly continuous in \((x,R')\) and hence uniformly continuous. Its values are bounded below by \(\underline\kappa e_1\), and \(u'\) is Lipschitz there. So \(\rho(K_Rc,K_{R'}c)\to0\) as \(R'\to R\).
+
+\emph{Joint continuity of the policy.} The previous two steps give \(c^*_{R'}\to c^*_R\) uniformly on compacts. Each \(c^*_R\) is 1-Lipschitz in \(x\), so the family is equicontinuous. Hence \((x,R)\mapsto c^*_R(x,i)\) is jointly continuous, and so is \(g^*\). \(\square\)
+
+\textbf{Corollary D.2.} The kernel \(Q_R\) is jointly Feller in \((s,R)\). On the compact set \(S_M\), the set \(I(R)\) of invariant probabilities is:
+
+\begin{itemize}
+\tightlist
+\item
+  nonempty, by Krylov--Bogolyubov (e.g.~Stokey--Lucas--Prescott 1989, Thm 12.10, or Meyn--Tweedie Thm 12.0.1);
+\item
+  convex and weakly compact;
+\item
+  the graph of \(R\mapsto I(R)\) is closed: if \(\mu_n\in I(R_n)\), \(\mu_n\Rightarrow\mu\) and \(R_n\to R\), then \(Q_{R_n}f\to Q_Rf\) uniformly on \(S_M\) for each continuous \(f\), so \(\mu\in I(R)\).
+\end{itemize}
+
+Hence \(Z(R)=\{\int a\,d\mu-D(R):\mu\in I(R)\}\) is upper hemicontinuous with nonempty compact interval values. By B.3, \(Z\) is single-valued and therefore continuous.
+
+\textbf{Lemma D.3 (intermediate value theorem for correspondences).} Let \(\Phi:[a,b]\rightrightarrows\mathbb R\) be upper hemicontinuous with nonempty compact interval values, and suppose \(\max\Phi(a)<0<\min\Phi(b)\). Then \(0\in\Phi(R)\) for some \(R\in(a,b)\). The same holds with the signs reversed.
+
+\emph{Proof.} The set \(S=\{R:\Phi(R)\cap(-\infty,0]\ne\emptyset\}\) is closed, contains \(a\), and does not contain \(b\). Let \(s=\max S\). If \(0\notin\Phi(s)\), then \(\Phi(s)\subset(-\infty,0)\), and by upper hemicontinuity the same holds on a right neighbourhood of \(s\), contradicting maximality. \(\square\)
+
+\emph{Proof of Theorem 1.} Apply D.3 on \([R_0,R_1]\), \([R_1,R_2]\) and \([R_2,R_3]\), using Table 2. This gives three steady states with distinct \(R\). By C.6 and Table 1, no \(R\in(1-\delta,R_0]\) admits any invariant \(\mu\) with \(\int a\,d\mu=D(R)\). \(\square\)
+
+\section{Verification}\label{app:E}
+
+\textbf{Two programs.}
+
+\begin{itemize}
+\tightlist
+\item
+  The \emph{search program} constructs the candidates, using outward-rounded floating-point interval arithmetic with nextafter after each operation.
+\item
+  The \emph{verifier}, \texttt{verify\_cert.py} (stdlib and numpy only, about 500 lines, sharing no code with the search program), only checks certificates.
+\end{itemize}
+
+\textbf{What the verifier computes exactly.} Every float in a certificate is a dyadic rational, and the verifier converts it exactly to an integer multiple of \(2^{-96}\); it rejects the certificate if that is impossible. Model constants are exact rationals. Node tests are polynomial inequalities with integer coefficients after clearing denominators. Cell tests, tails, the regime conditions, the support bounds, the chain index maps, the chain masses (integers, directed rounding, unit \(2^{-56}\)) and the comparison with \(D\) are all exact. numpy is used only to decode files and for int64 chain arithmetic; before any chain step the verifier checks the a-priori bound \(2^{56}+4N_at<\lfloor2^{63}/100\rfloor\) in exact integers (Lemma C.4), so every int64 value stays below \(2^{63}\). \textbf{No assumption about floating-point rounding, summation order or subnormals enters any check.}
+
+\textbf{Coverage.} Each check covers:
+
+\begin{itemize}
+\tightlist
+\item
+  every node in each income state;
+\item
+  every cell;
+\item
+  both tails;
+\item
+  every grid point of both chains, for the recorded number of steps.
+\end{itemize}
+
+Nothing is sampled.
+
+\textbf{Structural checks.} Before any numerical test, each certificate must satisfy: kind is \texttt{interval} or \texttt{point}, and a point certificate has \(R_a=R_b\); the grid step \(h\) and the chain step \(h_a\) are positive powers of two; \(n\ge2\) and \(N_a\ge2\); the first node index satisfies \(0\le k_0<n-1\), so that \(e_i\in[x_{k_0},x_{k_0+1})\) lies inside the grid; and the chain parameters pass the overflow bound above.
+
+\textbf{Combination.} \texttt{-\/-prove\ CERTDIR} reads \texttt{MANIFEST.json}, requires the set of certificate files on disk to equal the manifest list exactly, checks each file's size and SHA-256, verifies every certificate, checks each result's kind, regime, claimed sign and exact endpoints against the manifest, and then checks, using only results produced in that run:
+
+\begin{itemize}
+\tightlist
+\item
+  the analytic bound \(0.703125<\alpha+(1-\alpha)(1-\delta)\);
+\item
+  that the interval certificates with verified sign \(-1\) cover \([0.703125,R_0]\) without gaps, using exact rational endpoints;
+\item
+  the four point signs.
+\end{itemize}
+
+It exits with an error if any step fails. The option \texttt{-\/-theorem\ LOG} only summarizes a results log read from disk; its output is marked as not a verification and is not used in this paper.
+
+\textbf{Robustness tests.} Each of thirteen deliberate corruptions of a valid certificate must be rejected:
+
+\begin{itemize}
+\tightlist
+\item
+  upper witness too small;
+\item
+  lower witness too large;
+\item
+  flipped claimed sign;
+\item
+  too few chain steps;
+\item
+  a dip in \(c_{hi}\);
+\item
+  a bit flip without rehashing;
+\item
+  \(\kappa\) too large;
+\item
+  \(c_{lo}\) raised;
+\item
+  grid step set to zero;
+\item
+  first node placed above \(e_i\), so \(k_0\) is out of range;
+\item
+  an interval certificate relabelled as a point certificate;
+\item
+  a step count large enough to break the int64 bound;
+\item
+  chain step set to zero.
+\end{itemize}
+
+All thirteen were rejected, each for the intended reason (replication package, \texttt{logs/}).
+
+\textbf{Full run.} The run that supports this paper used the final verifier, the 36 certificates and \texttt{MANIFEST.json}, copied into a fresh directory and run with an empty environment (\texttt{env -i PATH=/usr/bin:/bin python3 -I verify\_cert.py --prove ...}), with CPython 3.13.18 and NumPy 2.5.3 on Linux x86\_64 with 4 cores. It exited with status 0: the manifest check passed, all 36 certificates were verified in 10 min 13 s of wall time, and 40{,}645{,}528 nodes were checked, each by one upper and one lower test, together with all cells, both tails and both chains. Using only results produced in that run it confirmed the analytic bound \(0.7156>0.703125\), the coverage of \([0.703125,\,1+2^{-10}]\) by certificates with verified sign \(-1\), and the four point signs \((-,+,-,+)\). An earlier version of the verifier, without the structural checks and the overflow pre-check, gave identical values for every certificate. The final replication package was re-verified once more from a clean copy (README of the package). Hashes of the verifier and of every input, the environment, the per-certificate results and both run logs are in the replication package.
+
+\section{Dependency ledger}\label{app:F}
+
+\begingroup\small
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Step
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Status
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Coleman operator: well defined, monotone, contraction, complete, fixed point = unique optimum (A.1--A.6) & proved here \\
+Sandwich, truncation, linear sub-solution (A.7, A.8) & proved here \\
+Domain equals Walsh's assumption (A.9) & proved here (definition) \\
+Support of invariant measures (B.1) & proved here \\
+Income-state ordering, uniqueness of invariant probability (B.2, B.3) & proved here; uniqueness by the Doeblin/TV argument, existence by Krylov--Bogolyubov on the compact absorbing set \\
+Extension of the root equation to \(x>0\) for the first-cell envelope (A.2$'$) & proved here; used only at fixed candidates, never iterated \\
+Node, cell and tail inequalities; coupling bounds; signs (C.1--C.5), for each of 36 certificates & computer-verified, exact arithmetic \\
+Analytic region (C.6) & proved here; overlap checked exactly \\
+Coverage of \([0.703125,R_0]\) by 32 intervals; four point signs & computer-verified, exact arithmetic \\
+Joint continuity of the policy (D.1) & proved here \\
+Existence of invariant probability on a compact space for a Feller kernel & \textbf{external}: Krylov--Bogolyubov (SLP Thm 12.10; Meyn--Tweedie) \\
+Weak convergence: closedness of \(\{\mu:\mu Q=\mu\}\) under Feller limits & standard; argument given in D.2 \\
+Banach fixed point theorem; intermediate value theorem (correspondence version proved, D.3) & standard \\
+Correctness of Python integer arithmetic and numpy int64 addition & \textbf{assumed} (environment) \\
+\end{longtable}
+\endgroup

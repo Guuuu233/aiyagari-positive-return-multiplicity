@@ -1,0 +1,126 @@
+manifest: 36 certificates, sizes and SHA-256 match
+  cert_0.7031250000_0.7265625000.t18c: state 0 policy sandwich verified (324405 nodes) t=18s
+  cert_0.7500000000_0.7812500000.t18c: state 0 policy sandwich verified (389941 nodes) t=22s
+  cert_0.7265625000_0.7500000000.t18c: state 0 policy sandwich verified (389941 nodes) t=22s
+  cert_0.7812500000_0.8125000000.t18c: state 0 policy sandwich verified (455477 nodes) t=25s
+  cert_0.7031250000_0.7265625000.t18c: state 1 policy sandwich verified (262145 nodes) t=32s
+  cert_0.7031250000_0.7265625000.t18c: chain index maps built (Na=29961) t=32s
+  cert_0.7265625000_0.7500000000.t18c: state 1 policy sandwich verified (327681 nodes) t=38s
+  cert_0.7500000000_0.7812500000.t18c: state 1 policy sandwich verified (327681 nodes) t=39s
+  cert_0.7265625000_0.7500000000.t18c: chain index maps built (Na=32770) t=39s
+  cert_0.7500000000_0.7812500000.t18c: chain index maps built (Na=37451) t=39s
+  cert_0.7812500000_0.8125000000.t18c: state 1 policy sandwich verified (393217 nodes) t=45s
+  cert_0.7812500000_0.8125000000.t18c: chain index maps built (Na=43692) t=45s
+  cert_0.8125000000_0.8437500000.t18c: state 0 policy sandwich verified (521013 nodes) t=29s
+  cert_0.8437500000_0.8750000000.t18c: state 0 policy sandwich verified (652085 nodes) t=36s
+  cert_0.8750000000_0.9062500000.t18c: state 0 policy sandwich verified (652085 nodes) t=36s
+  cert_0.9062500000_0.9218750000.t18c: state 0 policy sandwich verified (586549 nodes) t=33s
+  cert_0.8125000000_0.8437500000.t18c: state 1 policy sandwich verified (458753 nodes) t=52s
+  cert_0.8125000000_0.8437500000.t18c: chain index maps built (Na=52430) t=52s
+  cert_0.9062500000_0.9218750000.t18c: state 1 policy sandwich verified (524289 nodes) t=60s
+  cert_0.9062500000_0.9218750000.t18c: chain index maps built (Na=56653) t=60s
+  cert_0.8437500000_0.8750000000.t18c: state 1 policy sandwich verified (589825 nodes) t=67s
+  cert_0.8437500000_0.8750000000.t18c: chain index maps built (Na=65538) t=68s
+  cert_0.8750000000_0.9062500000.t18c: state 1 policy sandwich verified (589825 nodes) t=67s
+  cert_0.8750000000_0.9062500000.t18c: chain index maps built (Na=64012) t=68s
+  cert_0.9218750000_0.9375000000.t18c: state 0 policy sandwich verified (586549 nodes) t=33s
+  cert_0.9375000000_0.9453125000.t18c: state 0 policy sandwich verified (586549 nodes) t=33s
+  cert_0.9453125000_0.9531250000.t18c: state 0 policy sandwich verified (586549 nodes) t=33s
+  cert_0.9531250000_0.9609375000.t18c: state 0 policy sandwich verified (586549 nodes) t=32s
+  cert_0.9218750000_0.9375000000.t18c: state 1 policy sandwich verified (524289 nodes) t=59s
+  cert_0.9218750000_0.9375000000.t18c: chain index maps built (Na=56479) t=60s
+  cert_0.9375000000_0.9453125000.t18c: state 1 policy sandwich verified (524289 nodes) t=59s
+  cert_0.9375000000_0.9453125000.t18c: chain index maps built (Na=53448) t=60s
+  cert_0.9531250000_0.9609375000.t18c: state 1 policy sandwich verified (524289 nodes) t=59s
+  cert_0.9531250000_0.9609375000.t18c: chain index maps built (Na=53316) t=59s
+  cert_0.9453125000_0.9531250000.t18c: state 1 policy sandwich verified (524289 nodes) t=60s
+  cert_0.9453125000_0.9531250000.t18c: chain index maps built (Na=53380) t=60s
+  cert_0.9609375000_0.9687500000.t18c: state 0 policy sandwich verified (586549 nodes) t=32s
+  cert_0.9687500000_0.9726562500.t18c: state 0 policy sandwich verified (586549 nodes) t=32s
+  cert_0.9726562500_0.9765625000.t18c: state 0 policy sandwich verified (586549 nodes) t=32s
+  cert_0.9765625000_0.9785156250.t18c: state 0 policy sandwich verified (586549 nodes) t=32s
+  cert_0.9609375000_0.9687500000.t18c: state 1 policy sandwich verified (524289 nodes) t=59s
+  cert_0.9609375000_0.9687500000.t18c: chain index maps built (Na=53254) t=60s
+  cert_0.9687500000_0.9726562500.t18c: state 1 policy sandwich verified (524289 nodes) t=59s
+  cert_0.9687500000_0.9726562500.t18c: chain index maps built (Na=51880) t=59s
+  cert_0.9726562500_0.9765625000.t18c: state 1 policy sandwich verified (524289 nodes) t=59s
+  cert_0.9726562500_0.9765625000.t18c: chain index maps built (Na=51853) t=60s
+  cert_0.9765625000_0.9785156250.t18c: state 1 policy sandwich verified (524289 nodes) t=59s
+  cert_0.9765625000_0.9785156250.t18c: chain index maps built (Na=51194) t=60s
+  cert_0.9785156250_0.9804687500.t18c: state 0 policy sandwich verified (586549 nodes) t=32s
+  cert_0.9804687500_0.9824218750.t18c: state 0 policy sandwich verified (586549 nodes) t=32s
+  cert_0.9824218750_0.9843750000.t18c: state 0 policy sandwich verified (586549 nodes) t=32s
+  cert_0.9843750000_0.9863281250.t18c: state 0 policy sandwich verified (586549 nodes) t=32s
+  cert_0.9785156250_0.9804687500.t18c: state 1 policy sandwich verified (524289 nodes) t=59s
+  cert_0.9785156250_0.9804687500.t18c: chain index maps built (Na=51182) t=59s
+  cert_0.9804687500_0.9824218750.t18c: state 1 policy sandwich verified (524289 nodes) t=59s
+  cert_0.9804687500_0.9824218750.t18c: chain index maps built (Na=51170) t=59s
+  cert_0.9824218750_0.9843750000.t18c: state 1 policy sandwich verified (524289 nodes) t=59s
+  cert_0.9824218750_0.9843750000.t18c: chain index maps built (Na=51157) t=59s
+  cert_0.9843750000_0.9863281250.t18c: state 1 policy sandwich verified (524289 nodes) t=59s
+  cert_0.9843750000_0.9863281250.t18c: chain index maps built (Na=51145) t=59s
+  cert_0.9863281250_0.9882812500.t18c: state 0 policy sandwich verified (586549 nodes) t=32s
+  cert_0.9882812500_0.9902343750.t18c: state 0 policy sandwich verified (586549 nodes) t=32s
+  cert_0.9902343750_0.9921875000.t18c: state 0 policy sandwich verified (586549 nodes) t=32s
+  cert_0.9921875000_0.9931640625.t18c: state 0 policy sandwich verified (586549 nodes) t=32s
+  cert_0.9863281250_0.9882812500.t18c: state 1 policy sandwich verified (524289 nodes) t=59s
+  cert_0.9863281250_0.9882812500.t18c: chain index maps built (Na=51134) t=59s
+  cert_0.9882812500_0.9902343750.t18c: state 1 policy sandwich verified (524289 nodes) t=59s
+  cert_0.9882812500_0.9902343750.t18c: chain index maps built (Na=51122) t=59s
+  cert_0.9902343750_0.9921875000.t18c: state 1 policy sandwich verified (524289 nodes) t=59s
+  cert_0.9902343750_0.9921875000.t18c: chain index maps built (Na=51110) t=59s
+  cert_0.9921875000_0.9931640625.t18c: state 1 policy sandwich verified (524289 nodes) t=59s
+  cert_0.9921875000_0.9931640625.t18c: chain index maps built (Na=50790) t=60s
+  cert_0.9931640625_0.9941406250.t18c: state 0 policy sandwich verified (586549 nodes) t=32s
+  cert_0.9941406250_0.9951171875.t18c: state 0 policy sandwich verified (586549 nodes) t=32s
+  cert_0.9951171875_0.9960937500.t18c: state 0 policy sandwich verified (586549 nodes) t=32s
+  cert_0.9960937500_0.9970703125.t18c: state 0 policy sandwich verified (586549 nodes) t=32s
+  cert_0.9931640625_0.9941406250.t18c: state 1 policy sandwich verified (524289 nodes) t=58s
+  cert_0.9931640625_0.9941406250.t18c: chain index maps built (Na=50784) t=59s
+  cert_0.9941406250_0.9951171875.t18c: state 1 policy sandwich verified (524289 nodes) t=59s
+  cert_0.9941406250_0.9951171875.t18c: chain index maps built (Na=50779) t=59s
+  cert_0.9951171875_0.9960937500.t18c: state 1 policy sandwich verified (524289 nodes) t=58s
+  cert_0.9951171875_0.9960937500.t18c: chain index maps built (Na=50773) t=58s
+  cert_0.9960937500_0.9970703125.t18c: state 1 policy sandwich verified (524289 nodes) t=59s
+  cert_0.9960937500_0.9970703125.t18c: chain index maps built (Na=50768) t=59s
+  cert_0.9970703125_0.9980468750.t18c: state 0 policy sandwich verified (586549 nodes) t=32s
+  cert_0.9980468750_0.9990234375.t18c: state 0 policy sandwich verified (586549 nodes) t=32s
+  cert_0.9990234375_1.0000000000.t18c: state 0 policy sandwich verified (586549 nodes) t=32s
+  cert_1.0000000000_1.0009765625.t18c: state 0 policy sandwich verified (586549 nodes) t=32s
+  cert_0.9970703125_0.9980468750.t18c: state 1 policy sandwich verified (524289 nodes) t=58s
+  cert_0.9970703125_0.9980468750.t18c: chain index maps built (Na=50762) t=59s
+  cert_0.9980468750_0.9990234375.t18c: state 1 policy sandwich verified (524289 nodes) t=58s
+  cert_0.9980468750_0.9990234375.t18c: chain index maps built (Na=50757) t=59s
+  cert_0.9990234375_1.0000000000.t18c: state 1 policy sandwich verified (524289 nodes) t=59s
+  cert_0.9990234375_1.0000000000.t18c: chain index maps built (Na=50752) t=59s
+  cert_1.0000000000_1.0009765625.t18c: state 1 policy sandwich verified (524289 nodes) t=59s
+  cert_1.0000000000_1.0009765625.t18c: chain index maps built (Na=50746) t=59s
+  cert_1.0009765625_1.0009765625.t18c: state 0 policy sandwich verified (586549 nodes) t=32s
+  cert_1.1093750000_1.1093750000.t18c: state 0 policy sandwich verified (586549 nodes) t=32s
+  cert_1.0009765625_1.0009765625.t18c: state 1 policy sandwich verified (524289 nodes) t=59s
+  cert_1.0009765625_1.0009765625.t18c: chain index maps built (Na=50436) t=59s
+  cert_1.5000000000_1.5000000000.t18c: state 0 policy sandwich verified (783157 nodes) t=43s
+  cert_1.1093750000_1.1093750000.t18c: state 1 policy sandwich verified (524289 nodes) t=59s
+  cert_1.1093750000_1.1093750000.t18c: chain index maps built (Na=50090) t=59s
+  cert_1.5000000000_1.5000000000.t18c: state 1 policy sandwich verified (720897 nodes) t=80s
+  cert_1.5000000000_1.5000000000.t18c: chain index maps built (Na=52032) t=81s
+  cert_2.2500000000_2.2500000000.t18c: state 0 policy sandwich verified (1438517 nodes) t=81s
+  cert_2.2500000000_2.2500000000.t18c: state 1 policy sandwich verified (1376257 nodes) t=151s
+  cert_2.2500000000_2.2500000000.t18c: chain index maps built (Na=72303) t=152s
+{
+ "source": "this run (--prove)",
+ "n_results": 36,
+ "n_ok": 36,
+ "failed": [],
+ "analytic_bound": 0.7156,
+ "negative_sign_covered_up_to": 1.0009765625,
+ "covers_[0.703125,R0]": true,
+ "points": {
+  "1.0009765625": -1,
+  "1.109375": 1,
+  "1.5": -1,
+  "2.25": 1
+ },
+ "points_ok": true,
+ "theorem_verified_in_this_run": true
+}

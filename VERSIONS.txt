@@ -1,0 +1,10 @@
+Software versions used to produce and check this package
+(the verifier itself needs only Python >= 3.10 and NumPy)
+
+Verifier (verify/):               CPython 3.13.18, NumPy 2.5.3
+Certificate generation (generate/): CPython 3.13.18, NumPy 2.5.3
+Uncertified figure curve (figure/compute_uncertified_curve.py, t18_aiyagari.py):
+                                  CPython 3.13.18, NumPy 2.5.3, Numba 0.68.1
+Figure (figure/make_figure1.py):   Matplotlib 3.11.2
+Paper (paper/):                    pdfTeX 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian), latexmk 4.83
+Platform of the reference runs:    Linux 6.18 x86_64, Intel Xeon, 4 cores

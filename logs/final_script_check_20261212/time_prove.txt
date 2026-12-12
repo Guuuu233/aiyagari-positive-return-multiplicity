@@ -1,0 +1,5 @@
+
+real	10m27.936s
+user	36m44.195s
+sys	0m6.557s
+prove exit: 0

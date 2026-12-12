@@ -1,0 +1,218 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,longtable,array,calc}
+\usepackage{graphicx}
+\usepackage[authoryear,round]{natbib}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+\setlist{itemsep=1pt,topsep=3pt}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{theoreminf}{Theorem}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\renewcommand{\arraystretch}{1.08}
+
+% ---- release metadata (fill in after the author's confirmation) ----
+\newcommand{\authorname}{Dawei Liu}
+\newcommand{\authoraffil}{Shanxi Normal University}
+\newcommand{\repourl}{https://github.com/Guuuu233/aiyagari-positive-return-multiplicity}
+\hypersetup{pdftitle={Positive Net Returns and Steady-State Multiplicity in the Aiyagari Model: A Computer-Assisted Counterexample},
+  pdfauthor={\authorname},
+  pdfsubject={Economic theory: multiplicity of stationary equilibria in Bewley-Aiyagari models},
+  pdfkeywords={Bewley models, Aiyagari model, multiplicity of stationary equilibria, computer-assisted proof},
+  pdfcreator={LaTeX}, pdfproducer={pdfTeX}}
+
+\title{Positive Net Returns and Steady-State Multiplicity in the Aiyagari Model: A Computer-Assisted Counterexample\thanks{Version 1.0, December 2026. This paper was produced with substantial participation of AI systems; see the section ``Use of AI systems'' before the references. The verifier, all 36 certificates, the programs that generated them and complete verification logs are available at \url{\repourl} (release v1.0.0).}}
+\author{\authorname\\ \small \authoraffil}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent \citet{walsh2026} gives the first analytic construction known to us showing that the canonical \citet{aiyagari1994} economy can have several steady states, and conjectures that negative net returns on saving are necessary for this multiplicity. We give a counterexample. For one explicit parameter vector that satisfies all of Walsh's maintained assumptions (relative risk aversion 8, depreciation 0.9, two income states, symmetric persistent income), we prove that the economy has at least three steady states and that every steady state has a strictly positive net return on saving. The proof is computer-assisted. It sandwiches the household's optimal consumption function between certified sub- and super-solutions of the Coleman operator, uses a version of this sandwich that holds uniformly over an interval of interest rates, and bounds mean assets under every invariant distribution by a pathwise coupling. All decisive inequalities are checked in exact rational arithmetic by a short stand-alone verifier. The parameters are far from any standard calibration, and we claim nothing about the empirical relevance of multiplicity.
+
+\medskip
+\noindent\textbf{Keywords:} Bewley models; multiplicity of stationary equilibria; computer-assisted proof.\quad
+\textbf{JEL:} C62, C63, D52, E21.
+\end{abstract}
+
+\section{Introduction}
+
+In the \citet{aiyagari1994} model, a continuum of households with CRRA preferences self-insure against idiosyncratic income risk with a single asset, capital, subject to a no-borrowing constraint, and a competitive firm rents capital and labor. A steady state (stationary equilibrium) is an interest rate at which the mean of the households' stationary asset distribution equals the firm's capital demand. Existence is classical \citep{aiyagari1994,acikgoz2018}. Sufficient conditions for uniqueness are known, for instance relative risk aversion at most one together with a gross-substitute property of the production function \citep{light2020}; see the survey by \citet{todawalsh2024}. Uniqueness can fail: \citet{acikgoz2018} and \citet{walshyoung2024} report numerical examples with three steady states, and \citet{walsh2026} proves, for an explicit parameter vector, that at least three steady states exist.
+
+Walsh's construction uses new analytic bounds on stationary capital supply that apply when the net return on saving is negative, and in all of the examples cited above the lowest steady state has a negative net return. \citet[Section~1]{walsh2026} writes: ``I conjecture that negative returns are necessary for multiplicity in the Aiyagari (1994) model, but I do not attempt to prove that here.'' This paper shows that the conjecture is false.
+
+\begin{theoreminf}[informal]
+There is a parameter vector, satisfying all of Walsh's maintained assumptions, at which the Aiyagari economy has at least three steady states, and at which every steady state has a strictly positive net return on saving.
+\end{theoreminf}
+
+The mechanism, as we interpret it, is the one already identified by \citet{acikgoz2018}: with high risk aversion the income effect of a higher return can dominate the substitution effect, so that stationary capital supply is non-monotone in the return. Our contribution is a proof that this mechanism can operate at positive net returns: at our parameters, the non-monotonicity responsible for the certified multiplicity occurs in the positive-net-return region, and no steady state has a non-positive net return. We do not claim that stationary capital supply is monotone in the negative-return region; we only show that it stays below capital demand there.
+
+The relevant inequalities hold with small margins (the smallest relative margin is about 0.5 percent), and analytic bounds of the kind used by Walsh do not seem tight enough, so we use a computer-assisted proof. Such a proof is only as good as its verification. We therefore keep the checking program short and separate from the program that searched for the certificates, and it uses only exact integer and rational arithmetic, so that its correctness does not depend on any assumption about floating-point rounding. We describe the method in full because it may be reusable, but we do not claim it as a separate contribution.
+
+\paragraph{What we do not claim.} The parameters ($\beta=0.3$, $\delta=0.9$, $\alpha=0.684$) are far from any standard calibration. We do not claim multiplicity at conventional parameters, a new economic mechanism, that there are exactly three steady states, anything about the dynamic stability of the steady states or about policy, or any general necessary or sufficient conditions on parameters. Nor do we dispute the search results of \citet{walshyoung2024}, who found multiplicity only in parameter draws with a ``disaster'' income state. Their operational definition of a disaster state, a lowest realization reset to $10^{-6}$, is not met by our lowest income of $0.05$; but a 95 percent fall in income may well count as disaster risk in a broader economic sense, and we take no position on that reading.
+
+\section{Model}\label{sec:model}
+
+We follow \citet[Section~2]{walsh2026}, who follows \citet{aiyagari1994} and \citet{acikgoz2018}. We checked our setup against the original PDF of \citet{walsh2026}, arXiv version~1; Appendix~\ref{app:G} maps it item by item.
+
+\paragraph{Households and firm.} A continuum of households has preferences $E_0\sum_t \beta^t u(c_t)$, $u(c)=c^{1-\gamma}/(1-\gamma)$, $\gamma>1$. Labor endowment $e_t\in E=\{e_1,e_2\}$, $0<e_1<e_2$, follows a Markov chain with transition matrix $P$. A household earns $we_t$ and saves in capital with gross return $R=1+r-\delta$; its budget is $c_t+a_{t+1}\le we_t+Ra_t$, $a_{t+1}\ge0$. Output is $K^\alpha L^{1-\alpha}$, with $r=\alpha(K/L)^{\alpha-1}$ and $w=(1-\alpha)(K/L)^\alpha$, where $L=\sum_i\pi_ie_i$ and $\pi$ is the stationary distribution of $P$.
+
+\paragraph{Maintained assumptions \citep[Section~2]{walsh2026}.} $\gamma>1$; $\delta\in(0,1]$; $P$ is irreducible with $P(e_1,e_1)>0$; and $0<r<1/\beta-1+\delta$, equivalently $R\in(1-\delta,1/\beta)$.
+
+\paragraph{Steady states.} With CRRA utility and a zero borrowing limit the optimal policy is homogeneous of degree one in (wealth, wage), so we set $w=1$. Let $A(R)$ be mean assets under the stationary distribution of the household's optimally controlled Markov process at $w=1$. Market clearing together with the firm's first-order conditions is then equivalent to
+\begin{equation}\label{eq:clearing}
+A(R)=D(R):=\frac{\alpha L}{(1-\alpha)(R-1+\delta)} .
+\end{equation}
+Following Walsh, a \emph{steady state} is an $R\in(1-\delta,1/\beta)$ that solves \eqref{eq:clearing}, with $A(R)$ defined through the unique stationary distribution; Walsh cites \citet{acikgoz2018} for its uniqueness, and Proposition~B.3 below proves it at our parameters. To make the result independent of any uniqueness theorem we also use a weaker notion: a \emph{generalized steady state} is a pair $(R,\mu)$, with $R$ in the domain and $\mu$ any invariant probability of the optimally controlled process at $R$, such that $\int a\,d\mu=D(R)$. At our parameters the two notions coincide.
+
+\paragraph{Two returns.} The rental rate of capital is $r$; the net return on saving is $R-1=r-\delta$. Walsh's assumption $r>0$ makes every rental rate in the domain positive, so ``negative returns'' in his conjecture refers to the net return on saving: $R<1$, equivalently $r<\delta$ (\citealp[Section~2]{walsh2026}: ``When $R<1$ or, equivalently, $r<\delta$, the return on saving is negative''). Throughout, a positive net return means $R>1$, not $r>0$.
+
+\paragraph{Parameters.} $\beta=3/10$, $\gamma=8$, $\delta=9/10$, $\alpha=684/1000$, $E=\{1/20,\,1\}$ and
+\[
+P=\begin{pmatrix}99/100&1/100\\1/100&99/100\end{pmatrix},\qquad \pi=(1/2,1/2),\qquad L=21/40 .
+\]
+The lowest income is 9.52 percent of mean income. All of Walsh's maintained assumptions hold, with $\delta<1$ strictly; the domain is $R\in(0.1,\,10/3)$.
+
+\section{Main result}\label{sec:result}
+
+\begin{theorem}\label{thm:main}
+At the parameters of Section~\ref{sec:model}:
+\begin{enumerate}[label=(\roman*)]
+\item there are at least three steady states, one with $R$ in each of $(R_0,R_1)$, $(R_1,R_2)$ and $(R_2,R_3)$, where $R_0=1+2^{-10}$, $R_1=1.109375$, $R_2=1.5$ and $R_3=2.25$;
+\item every steady state satisfies $R>1+2^{-10}$; in particular every steady state has a strictly positive net return.
+\end{enumerate}
+Both statements hold for steady states and for generalized steady states.
+\end{theorem}
+
+\begin{corollary}\label{cor:walsh}
+Walsh's conjecture is false. Whether it is read as ``multiplicity requires some steady state with a negative net return'' or as ``multiplicity occurs only in the negative-return region'', Theorem~\ref{thm:main} contradicts it.
+\end{corollary}
+
+Theorem~\ref{thm:main} follows from five facts.
+\begin{enumerate}
+\item \textbf{Analytic exclusion of $R<0.7156$.} For $R<\alpha+(1-\alpha)(1-\delta)=0.7156$ and every invariant $\mu$, $\int a\,d\mu<D(R)$ (Lemma~C.6).
+\item \textbf{Interval certificates on $[0.703125,\,R_0]$.} 32 certificates cover $[0.703125,R_0]$ without gaps. Each proves $\int a\,d\mu<D(R)$ for every $R$ in its subinterval and every invariant $\mu$ (Table~\ref{tab:intervals}).
+\item \textbf{Point certificates.} At $R_0,R_1,R_2,R_3$, every invariant $\mu$ satisfies $\int a\,d\mu-D(R)<0$, $>0$, $<0$, $>0$ respectively (Table~\ref{tab:points}).
+\item \textbf{Continuity.} On $[R_0,R_3]$ the map $R\mapsto\{\int a\,d\mu-D(R):\mu\text{ invariant at }R\}$ is upper hemicontinuous with nonempty compact interval values (Appendix~\ref{app:D}); by Proposition~B.3 it is a continuous function.
+\item \textbf{Intermediate value theorem.} Applied to facts 3 and 4 (Lemma~D.3), it gives a steady state in each of the three open intervals. Facts 1 and 2 exclude steady states with $R\le R_0$.
+\end{enumerate}
+Appendices~\ref{app:A}--\ref{app:D} prove facts 1, 4 and 5 and the lemmas behind every certificate; Appendix~\ref{app:F} lists every step with its status.
+
+\section{The certificates}\label{sec:certs}
+
+This section explains what one certificate proves; Appendix~\ref{app:C} gives the proofs.
+
+\paragraph{Policy sandwich.} Write consumption as a function $c(x,i)$ of cash on hand $x=Ra+e_i$. The Coleman operator $K_R$ maps $c$ to the consumption that satisfies the Euler inequality against next period's $c$. It is monotone and a contraction on a suitable space, and its fixed point $c^*_R$ is the optimal policy (Appendix~\ref{app:A}). So if a candidate $c_{hi}$ satisfies $K_Rc_{hi}\le c_{hi}$ then $c^*_R\le c_{hi}$, and $K_Rc_{lo}\ge c_{lo}$ gives $c^*_R\ge c_{lo}$. The candidates are piecewise linear on a uniform dyadic grid in $x$, with several hundred thousand to 1.4 million nodes per income state, and have analytic tails. A certificate supplies node values $U_k$, $L_k$ with $(K_Rc_{hi})(x_k)\le U_k$ and $(K_Rc_{lo})(x_k)\ge L_k$; between nodes, monotonicity of $K_Rc$ and of $x-K_Rc$ gives piecewise-linear envelopes that are compared with $c_{hi}$ and $c_{lo}$ exactly.
+
+\paragraph{Uniformity in $R$.} The return enters $K_R$ in the discount factor $\beta R$ and in next period's cash $R(x-v)+e_j$. The right side of the Euler equation is increasing in the first and decreasing in the second, so a check that uses $\beta R_a$ with cash $R_b(x-v)+e_j$, or vice versa, is valid for every $R\in[R_a,R_b]$ (Lemma~C.1). One certificate therefore sandwiches $c^*_R$ for a whole interval of returns.
+
+\paragraph{Support and coupling.} Every invariant distribution is supported on $[0,\bar a]\times E$ for an explicit $\bar a$ (Lemma~B.1). The sandwich bounds the savings policy, $\ell(a,i)\le g^*_R(a,i)\le h(a,i)$, by functions built from $c_{hi}$ and $c_{lo}$. We run two finite Markov chains on the grid $a\in2^{-13}\mathbb N$: an upper chain that starts at the top of the support and rounds up, and a lower chain that starts at $0$ and rounds down. Both share the income path of a household drawn from an arbitrary invariant $\mu$. Because $g^*_R$ is nondecreasing in $a$, the chains bracket that household's assets path by path, so $E[a^{lo}_n]\le\int a\,d\mu\le E[a^{hi}_n]$ for every $n$ (Lemma~C.4). No uniqueness, convergence or interchange of limits is needed. Comparing $E[a^{hi}_n]$ with $D(R_b)$, or $E[a^{lo}_n]$ with $D(R_a)$, gives the sign, because $D$ is decreasing.
+
+\paragraph{Verification.} A stand-alone program of about 500 lines, sharing no code with the search program, re-checks every certificate in exact integer and rational arithmetic (Appendix~\ref{app:E}): the structure of the candidates, every node and every cell, the tails and the support bounds, both chains (integer masses with directed rounding), and the final comparison with $D$. In one run it first checks the certificate files against a manifest of names, sizes, SHA-256 hashes, intervals and claimed signs, then verifies every certificate, and only then combines the results of that same run into Theorem~\ref{thm:main}(ii) and the four certified signs. Thirteen deliberately corrupted certificates are all rejected.
+
+\begin{table}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{3.2pt}
+\caption{Interval certificates. Each row proves $\int a\,d\mu<D(R)$ for every $R$ in the interval and every invariant $\mu$. ``$\bar A$'' is the certified upper bound on mean assets over the interval, ``$D$'' is $D(R_b)$ and ``gap'' is $D-\bar A$. Regime T: truncation ($R<1$, Lemma~A.7(b)); $\kappa$: linear sub-solution (Lemma~A.8). Values rounded for display; the verifier compares exact rationals.}
+\label{tab:intervals}
+\begin{tabular}{@{}lcccc@{\hspace{10pt}}lcccc@{}}
+\toprule
+$[R_a,R_b]$ & & $\bar A$ & $D$ & gap & $[R_a,R_b]$ & & $\bar A$ & $D$ & gap\\
+\midrule
+\input{table1_rows.tex}
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering\small
+\caption{Point certificates: certified bounds on $\int a\,d\mu$ for every invariant $\mu$, and the resulting sign of $\int a\,d\mu-D(R)$. Values rounded for display.}
+\label{tab:points}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+$R$ & lower bound & upper bound & $D(R)$ & sign & nodes (state 1 / 2)\\
+\midrule
+\input{table2_rows.tex}
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figure1.pdf}
+\caption{Certified results and an uncertified numerical illustration. Solid black: capital demand $D(R)$. Blue bars: certified upper bounds on mean assets over each of the 32 intervals of Table~\ref{tab:intervals} (every invariant distribution, every $R$ in the bar's interval). Blue diamonds: point certificates at $R_0,\dots,R_3$; each diamond is centred at the midpoint of the certified lower and upper bounds, the certified range is narrower than the marker, and the exact bounds are in Table~\ref{tab:points}. Shading in (a): the three intervals in each of which Theorem~\ref{thm:main}(i) proves a steady state; the theorem does not locate it more precisely. Hatched: analytic exclusion $R<0.7156$. Dashed grey: mean assets computed by a floating-point solver on an 800-point asset grid; this curve is \emph{not} certified, is shown for illustration only, and its crossings with $D$ are not proven equilibria.}
+\label{fig:main}
+\end{figure}
+
+The smallest gap in Table~\ref{tab:intervals}, $0.0072$ (0.55 percent of $D$), is on $[0.9609375,0.96875]$. Figure~\ref{fig:main} shows the certified bounds against $D(R)$. In an uncertified computation on two asset grids, the three crossings lie near $R\approx1.024$, $1.269$ and $1.866$; these numbers are not part of the theorem.
+
+\section{Discussion}\label{sec:discussion}
+
+\paragraph{Why positive returns are possible.} Let $f(R)=(R-1+\delta)A(R)$; steady states solve $f(R)=\alpha L/(1-\alpha)$. If $f$ were strictly monotone there would be at most one steady state; in our example the alternating certified signs below show directly that $f$ is not monotone. The following is an interpretation consistent with \citet{acikgoz2018}, not a decomposition we prove: with $\gamma=8$ and a lowest income of $0.05$, the precautionary motive is strong when $R$ is close to $1$, and as $R$ rises the income effect of a higher return can dominate the substitution effect, so that assets fall faster than $R-1+\delta$ rises. What we prove is only the pattern of signs. The point certificates give the alternating signs $(-,+,-,+)$ of $f-\alpha L/(1-\alpha)$ at $R_0<R_1<R_2<R_3$, so the non-monotonicity responsible for the certified multiplicity occurs at positive net returns, and Facts 1--2 show that $f$ stays below the demand level everywhere to the left of $R_0$. This does not show that $f$ is monotone for $R<1$: there may be local turns there that never reach the demand level, and we make no claim about them.
+
+\paragraph{Relation to Walsh's example.} In \citet[Section~5]{walsh2026} ($\beta=0.3$, $\gamma=3$, $\delta=0.9$, $\alpha=0.3$, $\varepsilon=10^{-12}$) the proof evaluates bounds at rental rates $r=0.2$, $r_L=0.3$ and $r_H=0.6$, all below $\delta$, where it obtains the signs negative, positive, negative; this proves two steady states, in $(0.2,0.3)$ and $(0.3,0.6)$, both at negative net returns. From the divergence of capital supply near the top of the domain it obtains a fourth, positive sign at an unspecified rental rate above $\delta$, which guarantees a third steady state at a rental rate higher than $r_H$; these signs alone do not show whether that steady state has a positive net return. Separately, Walsh's numerical computation finds steady states at $r\approx0.27$, $0.48$ and $3.22$, i.e.\ $R\approx0.37$, $0.58$ and $3.32$. Walsh's analytic bounds are designed for $R<1$, where assets have the natural bound $1/(1-R)$; our example sits where those bounds do not apply, which is consistent with Walsh's own statement that he does not attempt a proof.
+
+\section{Related literature}\label{sec:literature}
+
+\citet{walsh2026} gives the first analytic proof of multiplicity known to us and states the conjecture; arXiv lists only version~1 (3~September 2026), and we found no later work that addresses the conjecture (searches of arXiv, OpenAlex and the web, December 2026). \citet{walshyoung2024} draw 24{,}000 random parameter vectors, drop 327 runs for numerical accuracy, and find three stationary equilibria in 250 of the remaining 23{,}673, always with a disaster state. Their search uses a seven-state Rouwenhorst income process and capital shares $\alpha\in[0.2,0.5]$; our two-state example with $\alpha=0.684$ lies outside that search space, so it does not contradict their numerical findings; Walsh cites this paper as a 2026 working paper, and we cite the Federal Reserve Bank of Cleveland version. \citet{acikgoz2018} proves existence and uniqueness of the stationary distribution and gives a numerical multiplicity example whose lowest steady state has a negative return; we share the mechanism and add a proof that the non-monotonicity responsible for multiplicity can occur at positive net returns, at parameters where no steady state has a non-positive net return.
+
+The sufficient condition for uniqueness in \citet{light2020} does not apply here. We checked \citet{light2020} against the author's public draft dated 31 October 2018 \citep{light2018}. Its Theorem~3 assumes CRRA utility with relative risk aversion $\gamma\le1$ and a constant-returns production function whose elasticity of substitution is at least one; the remaining assumptions (finitely many income states following an irreducible, aperiodic Markov chain, no borrowing, $0<\beta<1$) are satisfied by our economy, and Cobb--Douglas has elasticity one. Only $\gamma\le1$ fails, since $\gamma=8$. The draft normalizes mean labor endowment to one, while ours is $L=0.525$; this is a choice of labor units, absorbed by rescaling the wage, and not a substantive difference. The draft also notes that \citet{acikgoz2018} finds multiple stationary equilibria numerically with $\gamma=6.5$. The published version is not open access and we did not compare it with the draft; its abstract is word for word the draft's. \citet{prohl2018} (SSRN version of 2018; later revisions exist) studies existence and uniqueness with aggregate and idiosyncratic risk; we did not check its conditions against our economy and make no claim about them. \citet{toda2017} constructs multiplicity in Huggett economies, an exchange setting, and \citet{achdou2022} prove uniqueness in continuous time when the intertemporal elasticity of substitution is at least one. Recent continuous-time work \citep{hofer2025,hoferhofer2026} studies other questions.
+
+On verified computation in economics, \citet{kublerschmedders2005} and \citet{kubler2011} give conditions under which approximate equilibria are close to exact ones and verify them computationally, \citet{santosperalta2005} bound simulation errors, and \citet{kirkby2018} proves convergence of a discretization algorithm; validated numerics is standard in mathematics \citep{tucker2011}. Our certificate method combines standard ingredients, a monotone-operator sandwich \citep{coleman1990,listachurski2014,acikgoz2018}, bounds uniform over an interval of returns, and a pathwise coupling. Our literature search was limited, and we do not claim priority for the method.
+
+\section*{Code and data availability}
+The stand-alone verifier, the 36 certificates with a manifest of their SHA-256 hashes, the programs that generated the certificates, the programs for Figure~1 and Tables~1--2, the \LaTeX{} source of this paper and the complete logs of the verification runs are available at \url{\repourl}, release v1.0.0. One command (\texttt{bash run\_verify.sh}) re-checks all certificates and the thirteen tamper tests; it needs only Python ($\ge 3.10$) and NumPy and takes about ten minutes on four cores. No third-party data are used: all model inputs are the parameter values stated in Section~2.
+
+\section*{Use of AI systems}
+This paper was produced with substantial participation of AI systems; it is not a human-written paper that was merely edited with AI tools.
+
+Claude (Anthropic), working as an autonomous research agent in the Claude Code environment, carried out the literature search that identified Walsh's conjecture as a target, chose the parameter vector, developed the mathematical argument and wrote the proofs in the main text and the appendix, designed and wrote the certificate-generation programs and the stand-alone verifier, ran all computations and verification runs, and drafted this paper and the replication package. Further checks during the project were made by other Claude sessions; being the same model family, they are not independent of the executing agent.
+
+ChatGPT (OpenAI, GPT-6.2) provided technical reviews and recommendations at the project's internal stage gates, with final decisions resting with the human author. Its two written technical reviews of the manuscript and the replication package are referred to as Gate~1 and Gate~2 in the replication package. Claude made the revisions those reviews requested. These reviews are cross-model technical checks commissioned by the author; they are not peer review, and this paper has not been peer reviewed.
+
+The author set the research programme and its rules, decided which results to pursue and to release, passed on the reviews, has read the paper and its core proof, and takes responsibility for its content. AI systems are not listed as authors.
+
+\section*{Limits of the verification}
+All complete verification runs reported here (Appendix~\ref{app:E} and the replication package) were made by the executing AI agent on the same type of cloud machine. They are an internal computational reproduction, not an independent one. The Gate~2 reviewer checked file hashes, compared the result logs and regenerated Tables~1--2 from them, but did not rerun the verifier on the certificates or the tamper tests. No independent third party has yet rerun the verification. The verifier's correctness rests on the assumptions stated in Appendix~\ref{app:E}, including the correctness of the Python interpreter and of NumPy integer arithmetic. Certificates regenerated on another platform may differ byte for byte from the shipped ones; they are acceptable if they pass the exact verifier.
+
+\begin{thebibliography}{99}
+\bibitem[Achdou et~al.(2022)]{achdou2022} Achdou, Y., Han, J., Lasry, J.-M., Lions, P.-L., Moll, B. (2022). Income and wealth distribution in macroeconomics: a continuous-time approach. \emph{Review of Economic Studies} 89(1), 45--86 (online 2021). doi:10.1093/restud/rdab002.
+\bibitem[A\c{c}\i{}kg\"{o}z(2018)]{acikgoz2018} A\c{c}\i{}kg\"{o}z, \"{O}. T. (2018). On the existence and uniqueness of stationary equilibrium in Bewley economies with production. \emph{Journal of Economic Theory} 173, 18--55. doi:10.1016/j.jet.2017.10.006.
+\bibitem[Aiyagari(1994)]{aiyagari1994} Aiyagari, S. R. (1994). Uninsured idiosyncratic risk and aggregate saving. \emph{Quarterly Journal of Economics} 109(3), 659--684. doi:10.2307/2118417.
+\bibitem[Coleman(1990)]{coleman1990} Coleman, W. J. (1990). Solving the stochastic growth model by policy-function iteration. \emph{Journal of Business and Economic Statistics} 8(1), 27--29. doi:10.1080/07350015.1990.10509769.
+\bibitem[H\"ofer(2025)]{hofer2025} H\"ofer, Felix (2025). Stationary heterogeneous-agent models in continuous time. arXiv:2510.26065v2.
+\bibitem[H\"ofer and H\"ofer(2026)]{hoferhofer2026} H\"ofer, Fabian, H\"ofer, Felix (2026). Existence of dynamic equilibria in continuous-time heterogeneous-agent economies. arXiv:2612.06193. doi:10.48550/arXiv.2612.06193.
+\bibitem[Kirkby(2018)]{kirkby2018} Kirkby, R. (2018). Bewley--Huggett--Aiyagari models: computation, simulation, and uniqueness of general equilibrium. \emph{Macroeconomic Dynamics}. doi:10.1017/S1365100517000761.
+\bibitem[Kubler(2011)]{kubler2011} Kubler, F. (2011). Verifying competitive equilibria in dynamic economies. \emph{Review of Economic Studies}. doi:10.1093/restud/rdr005.
+\bibitem[Kubler and Schmedders(2005)]{kublerschmedders2005} Kubler, F., Schmedders, K. (2005). Approximate versus exact equilibria in dynamic economies. \emph{Econometrica}. doi:10.1111/j.1468-0262.2005.00614.x.
+\bibitem[Li and Stachurski(2014)]{listachurski2014} Li, H., Stachurski, J. (2014). Solving the income fluctuation problem with unbounded rewards. \emph{Journal of Economic Dynamics and Control} 45, 353--365. doi:10.1016/j.jedc.2014.06.003.
+\bibitem[Light(2020)]{light2020} Light, B. (2020). Uniqueness of equilibrium in a Bewley--Aiyagari model. \emph{Economic Theory} 69(2), 435--450 (online 2018). doi:10.1007/s00199-018-1167-z.
+\bibitem[Light(2018)]{light2018} Light, B. (2018). Uniqueness of equilibrium in a Bewley--Aiyagari model. Author's draft, 31 October 2018 (21 pp.); published as \citet{light2020}.
+\bibitem[Meyn and Tweedie(2009)]{meyntweedie} Meyn, S., Tweedie, R. (2009). \emph{Markov Chains and Stochastic Stability}, 2nd ed. Cambridge University Press.
+\bibitem[Pr\"ohl(2018)]{prohl2018} Pr\"ohl, E. (2018). Existence and uniqueness of recursive equilibria with aggregate and idiosyncratic risk. SSRN 3250651. doi:10.2139/ssrn.3250651.
+\bibitem[Santos and Peralta-Alva(2005)]{santosperalta2005} Santos, M., Peralta-Alva, A. (2005). Accuracy of simulations for stochastic dynamic models. \emph{Econometrica}. doi:10.1111/j.1468-0262.2005.00642.x.
+\bibitem[Stokey et~al.(1989)]{slp1989} Stokey, N., Lucas, R. E., with Prescott, E. C. (1989). \emph{Recursive Methods in Economic Dynamics}. Harvard University Press.
+\bibitem[Toda(2017)]{toda2017} Toda, A. A. (2017). Huggett economies with multiple stationary equilibria. \emph{Journal of Economic Dynamics and Control} 84, 77--90. doi:10.1016/j.jedc.2017.09.002.
+\bibitem[Toda and Walsh(2024)]{todawalsh2024} Toda, A. A., Walsh, K. J. (2024). Recent advances on uniqueness of competitive equilibrium. \emph{Journal of Mathematical Economics} 113, 103008. doi:10.1016/j.jmateco.2024.103008.
+\bibitem[Tucker(2011)]{tucker2011} Tucker, W. (2011). \emph{Validated Numerics}. Princeton University Press.
+\bibitem[Walsh(2026)]{walsh2026} Walsh, K. J. (2026). Proof of steady-state multiplicity in Aiyagari. arXiv:2609.03730v1 (3 September 2026). doi:10.48550/arXiv.2609.03730.
+\bibitem[Walsh and Young(2024)]{walshyoung2024} Walsh, K. J., Young, E. R. (2024). Equilibrium multiplicity in Aiyagari and Krusell--Smith. Federal Reserve Bank of Cleveland Working Paper 24-13. doi:10.26509/frbc-wp-202413.
+\end{thebibliography}
+
+\clearpage
+\appendix
+\renewcommand{\thesection}{\Alph{section}}
+\begin{center}\Large\bfseries Mathematical appendix (full proofs)\end{center}
+\input{appendix.tex}
+
+\section{Correspondence with Walsh (2026)}\label{app:G}
+\input{table0.tex}
+
+\end{document}

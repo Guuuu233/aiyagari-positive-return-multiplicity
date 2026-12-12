@@ -1,0 +1,246 @@
+diff --git a/v2/stage_reports/round34/code/t18_verify/test_mutations.py b/v2/stage_reports/round34/code/t18_verify/test_mutations.py
+index 6769f16..c0d7727 100644
+--- a/v2/stage_reports/round34/code/t18_verify/test_mutations.py
++++ b/v2/stage_reports/round34/code/t18_verify/test_mutations.py
+@@ -56,10 +56,24 @@ def main(trunc, kappa):
+         h['kappa'] = (0.5).hex()
+     def m8(h, a):  # c_lo raised above the witness L
+         k = h['n'] // 2; a['clo1'][k:] = np.maximum(a['clo1'][k:], a['L1'][k] * 1.01)
++    # version 2 additions (Gate 1 review, minor item 5 and M2)
++    def m9(h, a):  # grid step zero
++        h['h'] = (0.0).hex()
++    def m10(h, a):  # grid starts above e_0 = 1/20, so k0 < 0
++        h['x0'] = (0.0625).hex()
++    def m11(h, a):  # interval certificate relabelled as a point certificate
++        h['kind'] = 'point'
++    def m12(h, a):  # chain step count beyond the int64 safety bound
++        h['n_upper'] = 10 ** 13
++    def m13(h, a):  # chain grid step zero
++        h['ha'] = (0.0).hex()
+     for name, base, f, rh in [('upper_witness_small', trunc, m1, True), ('lower_witness_large', trunc, m2, True),
+                               ('claimed_sign_flipped', trunc, m3, True), ('chain_steps_1', trunc, m4, True),
+                               ('chi_dip', trunc, m5, True), ('bitflip_no_rehash', trunc, m6, False),
+-                              ('kappa_too_large', kappa, m7, True), ('clo_raised', kappa, m8, True)]:
++                              ('kappa_too_large', kappa, m7, True), ('clo_raised', kappa, m8, True),
++                              ('h_zero', trunc, m9, True), ('x0_above_e0', trunc, m10, True),
++                              ('interval_as_point', trunc, m11, True), ('chain_steps_overflow', trunc, m12, True),
++                              ('ha_zero', trunc, m13, True)]:
+         ok &= run(name, base, f, rh)
+     print('ALL_MUTATIONS_REJECTED' if ok else 'SOME_MUTATION_ACCEPTED')
+ 
+diff --git a/v2/stage_reports/round34/code/t18_verify/verify_cert.py b/v2/stage_reports/round34/code/t18_verify/verify_cert.py
+index 814a225..171d2d2 100644
+--- a/v2/stage_reports/round34/code/t18_verify/verify_cert.py
++++ b/v2/stage_reports/round34/code/t18_verify/verify_cert.py
+@@ -43,9 +43,19 @@ with tails for x > X = x_{n-1}:  c_hi(x) = c_hi(X) + (x - X);  c_lo(x) = max(c_l
+ 
+ Usage
+ -----
++  python3 -I verify_cert.py --prove CERTDIR           check every certificate listed in CERTDIR/MANIFEST.json
++                                                      (file size and SHA-256 first), verify them all, and
++                                                      derive the theorem from the results of THIS run only
+   python3 -I verify_cert.py CERT.t18c [...]           verify certificates, print JSON lines
+-  python3 -I verify_cert.py --theorem RESULTS.jsonl   combine per-certificate results into the theorem
++  python3 -I verify_cert.py --theorem RESULTS.jsonl   summarize a results log; NOT a verification (the log
++                                                      is not re-checked), so its output says so
+ Options: --out FILE (append JSON lines), --jobs N (parallel processes).
++
++Version 2 (2026-12-12, after the Gate 1 review): explicit checks h > 0, ha > 0, n >= 2, Na >= 2,
++0 <= k0 < n-1, kind in {interval, point}, Ra = Rb for point certificates; an exact a-priori bound on
++the chain mass (2^56 + 4 Na t < floor(2^63/100), checked before propagation); the --prove mode.
++No check of version 1 was weakened.  (N) and (C) at k = k0 use the Coleman root equation extended to
++all x > 0 (paper, Appendix A.1); next-period cash R (x - v) + e_j >= e_j stays in the candidates' domain.
+ """
+ import sys, os, json, lzma, hashlib, time, platform
+ from fractions import Fraction as F
+@@ -142,11 +152,15 @@ def verify(path, log=None):
+     RA, RB = scaled(Raf), scaled(Rbf)
+     Ra, Rb = F(RA, TWO_S), F(RB, TWO_S)
+     need(Ra <= Rb, 'Ra > Rb')
++    need(hdr['kind'] in ('interval', 'point'), 'unknown certificate kind')
++    if hdr['kind'] == 'point':
++        need(RA == RB, 'point certificate needs Ra = Rb')
+     need(Ra > 1 - DELTA and BETA * Rb < 1, 'interval outside the model domain (1-delta, 1/beta)')
+     x0f, hf = hexf(hdr['x0']), hexf(hdr['h'])
+     X0, Hs = scaled(x0f), scaled(hf)
+-    need(Hs & (Hs - 1) == 0, 'h must be a power of two')
++    need(Hs > 0 and Hs & (Hs - 1) == 0, 'h must be a positive power of two')
+     n = hdr['n']
++    need(isinstance(n, int) and n >= 2, 'grid needs at least two nodes')
+     xs = [X0 + k * Hs for k in range(n)]           # exact grid (scaled)
+     Xs = xs[-1]
+     Ks = scaled(hexf(hdr['kappa']))
+@@ -188,6 +202,7 @@ def verify(path, log=None):
+         # k0: x_{k0} <= e_i < x_{k0+1}
+         eiS = F(ENUM20[i], 20) * TWO_S
+         k0 = int((eiS - X0) // Hs)
++        need(0 <= k0 < n - 1, 'e_i outside [x_0, X): k0 out of range')
+         need(xs[k0] <= eiS < xs[k0 + 1], 'k0 misplaced')
+         if regime == 'kappa':
+             need(all(cls[k] * TWO_S >= Ks * xs[k] for k in range(k0, n)), f'c_lo{i} below kappa x')
+@@ -247,9 +262,10 @@ def verify(path, log=None):
+     # (M) chains
+     haf = hexf(hdr['ha'])
+     HA = scaled(haf)
+-    need(HA & (HA - 1) == 0, 'ha must be a power of two')
++    need(HA > 0 and HA & (HA - 1) == 0, 'ha must be a positive power of two')
+     ha = F(HA, TWO_S)
+     Na = hdr['Na']
++    need(isinstance(Na, int) and Na >= 2, 'chain grid needs at least two points')
+     need((Na - 1) * ha >= abar, 'chain grid top below abar')
+     ih, il = [], []
+     for i in range(2):
+@@ -323,6 +339,13 @@ def chain_mean(idx, Na, steps, direction):
+         starts = np.flatnonzero(np.r_[True, s[1:] != s[:-1]])
+         pre.append((order, s[starts], starts))
+     lim = (1 << 63) // 100
++    # A-priori bound (checked BEFORE any int64 arithmetic): total mass starts at 2^56; one step adds less
++    # than 4 Na units of rounding mass (at most 1 per target index, per source state, per target state)
++    # and never otherwise grows, so after t <= steps steps every entry, every partial sum and every
++    # product q * 99 + 99 is below 100 (2^56 + 4 Na steps) <= 2^63.  The test inside the loop is kept
++    # as a redundant check.
++    need(isinstance(steps, int) and (1 << UNIT_EXP) + 4 * Na * steps < lim,
++         'chain parameters exceed the int64 safety bound')
+     for _ in range(steps):
+         q = []
+         for e in range(2):
+@@ -350,11 +373,13 @@ def chain_mean(idx, Na, steps, direction):
+     return tot
+ 
+ # ---------------------------------------------------------------------------------------------
+-def theorem(results):
+-    """Combine per-certificate results into the statement of the main theorem."""
++def theorem(results, verified_in_this_run=False):
++    """Combine per-certificate results into the statement of the main theorem.  Only results produced
++    by verify() in the same process run count as verified (--prove); a log read from disk does not."""
+     ok = [r for r in results if r.get('ok')]
+     bad = [r for r in results if not r.get('ok')]
+-    out = {'n_results': len(results), 'n_ok': len(ok), 'failed': [r.get('file') for r in bad]}
++    out = {'source': 'this run (--prove)' if verified_in_this_run else 'results log read from disk; NOT re-verified',
++           'n_results': len(results), 'n_ok': len(ok), 'failed': [r.get('file') for r in bad]}
+     R0 = F(1) + F(1, 1024)
+     # analytic part: for R < alpha + (1-alpha)(1-delta), A <= L/(1-R) < D(R)
+     Rstar = ALPHA + (1 - ALPHA) * (1 - DELTA)
+@@ -372,9 +397,43 @@ def theorem(results):
+     want = {R0: -1, F(1109375, 1000000): 1, F(3, 2): -1, F(9, 4): 1}
+     out['points'] = {str(float(k)): pts.get(k) for k in want}
+     out['points_ok'] = all(pts.get(k) == v for k, v in want.items())
+-    out['theorem_inputs_verified'] = bool(out['covers_[0.703125,R0]'] and out['points_ok'] and not bad)
++    holds = bool(out['covers_[0.703125,R0]'] and out['points_ok'] and not bad)
++    if verified_in_this_run:
++        out['theorem_verified_in_this_run'] = holds
++    else:
++        out['log_consistent_with_theorem_NOT_a_verification'] = holds
+     return out
+ 
++def load_manifest(certdir):
++    """Check that CERTDIR holds exactly the certificates in MANIFEST.json, with matching size and SHA-256."""
++    man = json.load(open(os.path.join(certdir, 'MANIFEST.json')))
++    ents = man['certificates']
++    names = [e['file'] for e in ents]
++    need(len(set(names)) == len(names), 'duplicate file in manifest')
++    on_disk = sorted(f for f in os.listdir(certdir) if f.endswith('.t18c'))
++    need(on_disk == sorted(names), 'certificate files on disk differ from the manifest')
++    paths = []
++    for e in ents:
++        path = os.path.join(certdir, e['file'])
++        data = open(path, 'rb').read()
++        need(len(data) == e['bytes'], f"{e['file']}: size differs from manifest")
++        need(hashlib.sha256(data).hexdigest() == e['sha256'], f"{e['file']}: SHA-256 differs from manifest")
++        paths.append(path)
++    return ents, paths
++
++def check_against_manifest(ents, results):
++    by = {r.get('file'): r for r in results}
++    need(len(by) == len(ents), 'number of results differs from manifest')
++    for e in ents:
++        r = by.get(e['file'])
++        need(r is not None, f"{e['file']}: no result")
++        if not r.get('ok'):
++            continue
++        for k in ('kind', 'regime', 'claimed_sign'):
++            need(r[k] == e[k], f"{e['file']}: {k} in certificate header differs from manifest")
++        for k in ('Ra', 'Rb'):
++            need(F(r[k]) == F(e[k]), f"{e['file']}: {k} in certificate header differs from manifest")
++
+ def env():
+     return {'python': platform.python_version(), 'numpy': np.__version__, 'machine': platform.machine(),
+             'implementation': platform.python_implementation()}
+@@ -385,39 +444,61 @@ def _job(path):
+     except VerifyError as ex:
+         return {'file': os.path.basename(path), 'ok': False, 'error': str(ex)}
+ 
++def run_all(files, jobs, out):
++    results = []
++    if jobs > 1:
++        from multiprocessing import Pool
++        with Pool(jobs) as pool:
++            for r in pool.imap_unordered(_job, files):
++                results.append(r)
++                line = json.dumps(r)
++                print(line, flush=True)
++                if out:
++                    open(out, 'a').write(line + '\n')
++    else:
++        for p in files:
++            r = _job(p)
++            results.append(r)
++            line = json.dumps(r)
++            print(line, flush=True)
++            if out:
++                open(out, 'a').write(line + '\n')
++    return results
++
+ def main(argv):
+     if argv and argv[0] == '--theorem':
+         rs = [json.loads(l) for l in open(argv[1]) if l.strip() and not l.startswith('#')]
+         rs = [r for r in rs if 'file' in r]
+         print(json.dumps(theorem(rs), indent=1))
+         return
+-    out, jobs, files = None, 1, []
++    out, jobs, files, prove = None, 1, [], None
+     it = iter(argv)
+     for a in it:
+         if a == '--out':
+             out = next(it)
+         elif a == '--jobs':
+             jobs = int(next(it))
++        elif a == '--prove':
++            prove = next(it)
+         else:
+             files.append(a)
++    if prove is not None:
++        need(not files, '--prove takes a directory, not a list of files')
++        ents, files = load_manifest(prove)
++        print(f'manifest: {len(files)} certificates, sizes and SHA-256 match', file=sys.stderr, flush=True)
+     if out:
+         with open(out, 'a') as f:
+             f.write('# ' + json.dumps({'env': env(), 'started': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())}) + '\n')
+-    if jobs > 1:
+-        from multiprocessing import Pool
+-        with Pool(jobs) as pool:
+-            for r in pool.imap_unordered(_job, files):
+-                line = json.dumps(r)
+-                print(line, flush=True)
+-                if out:
+-                    open(out, 'a').write(line + '\n')
+-    else:
+-        for p in files:
+-            r = _job(p)
+-            line = json.dumps(r)
+-            print(line, flush=True)
+-            if out:
+-                open(out, 'a').write(line + '\n')
++    results = run_all(files, jobs, out)
++    if prove is not None:
++        check_against_manifest(ents, results)
++        th = theorem(results, verified_in_this_run=True)
++        print('# THEOREM ' + json.dumps(th), flush=True)
++        if out:
++            open(out, 'a').write('# THEOREM ' + json.dumps(th) + '\n')
++        print(json.dumps(th, indent=1), file=sys.stderr, flush=True)
++        if not th['theorem_verified_in_this_run']:
++            raise SystemExit(1)
+ 
+ if __name__ == '__main__':
+     main(sys.argv[1:])

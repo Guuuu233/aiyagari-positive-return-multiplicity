@@ -1,0 +1,14 @@
+{"mutation": "upper_witness_small", "rejected": true, "reason": "upper node test fails: state 0, k=162305"}
+{"mutation": "lower_witness_large", "rejected": true, "reason": "lower node test fails: state 1, k=162304"}
+{"mutation": "claimed_sign_flipped", "rejected": true, "reason": "verified_sign=-1 claimed=1"}
+{"mutation": "chain_steps_1", "rejected": true, "reason": "verified_sign=0 claimed=-1"}
+{"mutation": "chi_dip", "rejected": true, "reason": "chi0: not nondecreasing"}
+{"mutation": "bitflip_no_rehash", "rejected": true, "reason": "array clo0 does not match its recorded SHA256"}
+{"mutation": "kappa_too_large", "rejected": true, "reason": "kappa too large: (1-kappa)^8 Ra^7 < beta"}
+{"mutation": "clo_raised", "rejected": true, "reason": "lower cell test fails: state 1, k=326143"}
+{"mutation": "h_zero", "rejected": true, "reason": "h must be a positive power of two"}
+{"mutation": "x0_above_e0", "rejected": true, "reason": "e_i outside [x_0, X): k0 out of range"}
+{"mutation": "interval_as_point", "rejected": true, "reason": "point certificate needs Ra = Rb"}
+{"mutation": "chain_steps_overflow", "rejected": true, "reason": "chain parameters exceed the int64 safety bound"}
+{"mutation": "ha_zero", "rejected": true, "reason": "ha must be a positive power of two"}
+ALL_MUTATIONS_REJECTED

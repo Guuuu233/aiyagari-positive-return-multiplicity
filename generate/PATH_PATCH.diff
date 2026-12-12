@@ -1,0 +1,35 @@
+--- t18_cert.py	2026-12-12 10:00:17.983498000 +0000
++++ <PKG_ROOT>/generate/t18_cert.py	2026-12-12 14:00:14.823760948 +0000
+@@ -491,7 +491,7 @@
+     for R in Rs:
+         assert F(R) == F(sys.argv[1].split(',')[Rs.index(R)]), 'R must be exactly representable'
+         import os
+-        dd = '<ORIGINAL_WORK_DIR>'
++        dd = os.environ.get('T18_WORK_DIR', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'work'))
+         os.makedirs(dd, exist_ok=True)
+         r = certify(R, dump=f'{dd}/cert_R{R:.10f}.npz')
+         allres.append(r)
+--- t18_cert_iv.py	2026-12-12 10:38:52.614609000 +0000
++++ <PKG_ROOT>/generate/t18_cert_iv.py	2026-12-12 14:00:14.823603575 +0000
+@@ -322,7 +322,7 @@
+                             nup=nup, nlo=nlo, Aup=Aup, Alo=Alo)
+     return res
+ 
+-DD = '<ORIGINAL_WORK_DIR>'
++DD = os.environ.get('T18_WORK_DIR', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'work'))
+ 
+ def run_list(items, out, maxdepth=4):
+     """items: list of (Ra_str, Rb_str, regime). Failing intervals are bisected at the midpoint."""
+--- t18_verify/export_slim.py	2026-12-12 11:59:35.548258000 +0000
++++ <PKG_ROOT>/generate/export_slim.py	2026-12-12 14:00:14.823857341 +0000
+@@ -10,8 +10,8 @@
+ import sys, os, json, hashlib, lzma
+ import numpy as np
+ 
+-RES = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'results', 't18')
+-DD = '<ORIGINAL_WORK_DIR>'
++RES = os.path.dirname(os.path.abspath(__file__))
++DD = os.environ.get('T18_WORK_DIR', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'work'))
+ ARR = ['chi0', 'chi1', 'clo0', 'clo1', 'U0', 'U1', 'L0', 'L1']
+ 
+ def encode(a):

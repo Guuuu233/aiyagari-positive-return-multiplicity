@@ -1,0 +1,5 @@
+
+real	3m53.813s
+user	3m52.606s
+sys	0m1.307s
+mutations all rejected: yes
