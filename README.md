@@ -2,7 +2,6 @@
 
 Paper, certificates, verifier and replication material, release v1.0.0 (December 2026).
 
-**Author:** Dawei Liu, Shanxi Normal University
 **AI participation:** this work was produced with substantial participation of AI systems (Claude, Anthropic; ChatGPT, OpenAI). See [AI_DISCLOSURE.md](AI_DISCLOSURE.md). The paper has not been peer reviewed.
 
 - Paper (PDF): [paper/main.pdf](paper/main.pdf); LaTeX source in [paper/](paper/)
