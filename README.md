@@ -6,7 +6,7 @@ Paper, certificates, verifier and replication material, release v1.0.0 (December
 **AI participation:** this work was produced with substantial participation of AI systems (Claude, Anthropic; ChatGPT, OpenAI). See [AI_DISCLOSURE.md](AI_DISCLOSURE.md). The paper has not been peer reviewed.
 
 - Paper (PDF): [paper/main.pdf](paper/main.pdf); LaTeX source in [paper/](paper/)
-- Preprint: [alphaXiv link, to be added after publication]
+- Preprint (alphaXiv AI Track): https://www.alphaxiv.org/abs/2612.aiyagari-positive-return-multiplicity
 
 ## Result
 Walsh (2026) conjectures that negative net returns on saving are necessary for multiple steady states
